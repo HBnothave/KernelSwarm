@@ -74,7 +74,7 @@ python -m pytest -q
 node --test tests/kernelswarm/stage_timeline.test.cjs
 ```
 
-工作区 103 项 Python 测试、独立包 57 项产品测试、前端时序 8 项测试通过。
+公开仓库 96 项 Python 测试、8 项前端时序、4 项 Skill 测试通过；完整工作区另含 5 项内部材料合规测试，共 103 项。
 
 ## 目录
 
