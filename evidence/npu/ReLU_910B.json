@@ -1,0 +1,782 @@
+{
+  "schema": "kernelswarm-npu-v1",
+  "source": "npu_measured",
+  "operator": "ReLU",
+  "dtype": "float32",
+  "shape": [
+    1048576
+  ],
+  "created_at": "2026-11-26T12:06:56.788216+00:00",
+  "environment": {
+    "platform": "Linux-5.10.0-60.18.0.50.r865_35.hce2.aarch64-aarch64-with-glibc2.35",
+    "python": "3.11.18 (main, Nov 17 2026, 18:39:15) [GCC 11.4.0]",
+    "cann_home": "/usr/local/Ascend/cann-9.2.1",
+    "npu_smi": {
+      "args": [
+        "npu-smi",
+        "info"
+      ],
+      "returncode": 0,
+      "stdout": "+------------------------------------------------------------------------------------------------+\n| npu-smi 25.5.1                   Version: 25.5.1                                               |\n+---------------------------+---------------+----------------------------------------------------+\n| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|\n| Chip                      | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |\n+===========================+===============+====================================================+\n| 7     910B4               | OK            | 87.6        37                0    / 0             |\n| 0                         | 0000:42:00.0  | 0           0    / 0          2919 / 32768         |\n+===========================+===============+====================================================+\n+---------------------------+---------------+----------------------------------------------------+\n| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |\n+===========================+===============+====================================================+\n| No running processes found in NPU 7                                                            |\n+===========================+===============+====================================================+\n",
+      "stderr": ""
+    },
+    "compiler": {
+      "args": [
+        "bisheng",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "2026-10-23T10:55:39+08:00 clang version 15.0.5 (clang-5c68a1cb1231 flang-5c68a1cb1231)\nTarget: aarch64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /usr/local/Ascend/cann-9.2.1/bin\n",
+      "stderr": ""
+    }
+  },
+  "measurement": {
+    "timer": "aclrtEventElapsedTime",
+    "warmup": 5,
+    "samples": 9,
+    "launches_per_sample": 20,
+    "scope": "device event duration per launch in a serial batch; excludes host allocation and transfer"
+  },
+  "build": [
+    {
+      "args": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build",
+        "-DKS_RELU=ON"
+      ],
+      "returncode": 0,
+      "stdout": "-- Configuring done\n-- Generating done\n-- Build files have been written to: /opt/atomgit/kernelswarm_npu/build\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "cmake",
+        "--build",
+        "build",
+        "-j2"
+      ],
+      "returncode": 0,
+      "stdout": "Consolidate compiler generated dependencies of target ks_kernel\n[ 50%] Building ASC object CMakeFiles/ks_kernel.dir/main.asc.o\n[100%] Linking ASC executable ks_kernel\n[100%] Built target ks_kernel\n",
+      "stderr": ""
+    }
+  ],
+  "cases": [
+    {
+      "elements": 1,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "1",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[21.68,24.5,25.24,27.72,19.88,17.88,21.46,21.1,28.02],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "samples_us": [
+        21.68,
+        24.5,
+        25.24,
+        27.72,
+        19.88,
+        17.88,
+        21.46,
+        21.1,
+        28.02
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 21.68
+    },
+    {
+      "elements": 7,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "7",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[21.66,17.46,13.86,11.38,12.64,11.36,14.82,14.28,15.04],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "d42e5013f8c5111d2a1fec1906c82dfa25f2dd2ecd3bc46e608e92a3ee9a1b80",
+      "samples_us": [
+        21.66,
+        17.46,
+        13.86,
+        11.38,
+        12.64,
+        11.36,
+        14.82,
+        14.28,
+        15.04
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 14.28
+    },
+    {
+      "elements": 8,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "8",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[11.92,20.74,13.12,12.72,12.7,12.6,12.72,12.48,12.5],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "517d79c950e28f1d3458c159bb100993eeabfdcae5a43c0c8da774919a155f3f",
+      "samples_us": [
+        11.92,
+        20.74,
+        13.12,
+        12.72,
+        12.7,
+        12.6,
+        12.72,
+        12.48,
+        12.5
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 12.7
+    },
+    {
+      "elements": 15,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "15",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[19.16,18.64,18.96,20.04,15.72,15.98,15.94,10.34,18.22],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "967654cd71de2002ce262977043568525ad9c49662fdc648178b1a33235747ff",
+      "samples_us": [
+        19.16,
+        18.64,
+        18.96,
+        20.04,
+        15.72,
+        15.98,
+        15.94,
+        10.34,
+        18.22
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 18.22
+    },
+    {
+      "elements": 16,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "16",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[7.2,18.96,9.6,15.4,12.2,7.52,7.16,9,26.74],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "9db5b5381e996a3f8cb2200167ae2e8dd239d795ec40fb286118b7efdf8eed0d",
+      "samples_us": [
+        7.2,
+        18.96,
+        9.6,
+        15.4,
+        12.2,
+        7.52,
+        7.16,
+        9,
+        26.74
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 9.6
+    },
+    {
+      "elements": 31,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "31",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[19.3,31.56,14.74,13.4,13.62,12.3,12.2,19.58,14.08],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "77d6c2b917faa831e3f51d10e91acbc2d514865ff0f40f99192d23c2dfda735d",
+      "samples_us": [
+        19.3,
+        31.56,
+        14.74,
+        13.4,
+        13.62,
+        12.3,
+        12.2,
+        19.58,
+        14.08
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 14.08
+    },
+    {
+      "elements": 32,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "32",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[19.04,22.16,17.72,7.56,7.66,9.88,7.34,9.6,19.88],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "985ec4be73cf629fa343a5ada72c150da80ce525541e3dc06f243857ded031aa",
+      "samples_us": [
+        19.04,
+        22.16,
+        17.72,
+        7.56,
+        7.66,
+        9.88,
+        7.34,
+        9.6,
+        19.88
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 9.88
+    },
+    {
+      "elements": 33,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "33",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[18.78,31.04,19.8,15.16,18.64,14.66,14.42,13.28,18.34],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "92b2ab17aa89bb325ebfbfb5b78ab0bd5d68667a3259ea6bc65ef565a4dbc8ed",
+      "samples_us": [
+        18.78,
+        31.04,
+        19.8,
+        15.16,
+        18.64,
+        14.66,
+        14.42,
+        13.28,
+        18.34
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 18.34
+    },
+    {
+      "elements": 127,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "127",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[22.5,22.8,13.66,13.22,13.02,12.54,13.66,12.52,22.68],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "a1f6d5dbbf6094fc3878d40416d5afd7fb840d69951dd17d20dc9ed6de93300e",
+      "samples_us": [
+        22.5,
+        22.8,
+        13.66,
+        13.22,
+        13.02,
+        12.54,
+        13.66,
+        12.52,
+        22.68
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 13.66
+    },
+    {
+      "elements": 255,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "255",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[17.84,18.34,14.18,14.12,13.94,14.48,24.76,11.78,24.28],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "b2eeed1c3d76eacf5ed491eeef977e2ab1689feeb43a7c35f7489cd38bf8c3e1",
+      "samples_us": [
+        17.84,
+        18.34,
+        14.18,
+        14.12,
+        13.94,
+        14.48,
+        24.76,
+        11.78,
+        24.28
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 14.48
+    },
+    {
+      "elements": 256,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "256",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[14.92,14.72,24.78,16.56,14.24,15.14,14.2,14.06,14.9],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "31889af12e21b91274be0c66b4b92fa82c3a541f6f2e947262d3053000c6ace8",
+      "samples_us": [
+        14.92,
+        14.72,
+        24.78,
+        16.56,
+        14.24,
+        15.14,
+        14.2,
+        14.06,
+        14.9
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 14.9
+    },
+    {
+      "elements": 257,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "257",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[17.6,30.58,17.26,17.6,17.66,6.78,18.46,14.68,4.02],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "aecc553942ab64e1c1be0f2fdfb98c3a58b5e556a11df4cef82533b194fcfa4f",
+      "samples_us": [
+        17.6,
+        30.58,
+        17.26,
+        17.6,
+        17.66,
+        6.78,
+        18.46,
+        14.68,
+        4.02
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 17.6
+    },
+    {
+      "elements": 1023,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "1023",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[19.26,20.02,13.12,12.74,12.06,12.96,11.88,13.8,13.16],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "fb105ec678bed758dfc8c6a278af8a7e979bbf8341a567b3746984cea6d67635",
+      "samples_us": [
+        19.26,
+        20.02,
+        13.12,
+        12.74,
+        12.06,
+        12.96,
+        11.88,
+        13.8,
+        13.16
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 13.12
+    },
+    {
+      "elements": 1024,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "1024",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[19.42,31.02,19.24,19.02,14.34,3.76,14,12.34,12.24],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "09419cfa5dd92bf54689491d7890a5d15dd508bfb5e43c320df400d9d23fd898",
+      "samples_us": [
+        19.42,
+        31.02,
+        19.24,
+        19.02,
+        14.34,
+        3.76,
+        14,
+        12.34,
+        12.24
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 14.34
+    },
+    {
+      "elements": 1025,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "1025",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[23.2,22.02,13.5,13.2,13.38,13.06,13.62,13.24,21.38],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "12c4affc717261ead05b581249ab46a78885ec099ba9be758a8c87e7a82246c3",
+      "samples_us": [
+        23.2,
+        22.02,
+        13.5,
+        13.2,
+        13.38,
+        13.06,
+        13.62,
+        13.24,
+        21.38
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 13.5
+    }
+  ],
+  "candidates": [
+    {
+      "elements": 1048576,
+      "tile": 256,
+      "cores": 1,
+      "buffers": 1,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "1048576",
+          "256",
+          "1",
+          "1",
+          "20"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[991.077,991.023,989.573,989.502,989.493,989.433,989.542,989.188,989.672],\"warmup\":5,\"launches_per_sample\":20}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "16c08ed3f4dd066e114f4607aeea2346794d875273b588e7a5e1360159f3fa9b",
+      "samples_us": [
+        991.077,
+        991.023,
+        989.573,
+        989.502,
+        989.493,
+        989.433,
+        989.542,
+        989.188,
+        989.672
+      ],
+      "warmup": 5,
+      "launches_per_sample": 20,
+      "median_us": 989.542
+    },
+    {
+      "elements": 1048576,
+      "tile": 1024,
+      "cores": 8,
+      "buffers": 1,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "1048576",
+          "1024",
+          "8",
+          "1",
+          "20"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[32.271,33.379,32.867,32.754,32.657,32.69,32.706,32.726,32.718],\"warmup\":5,\"launches_per_sample\":20}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "891976e0264d63f2b1e6a703dc432adbc75ea6e8dbb26a35aea7c925fbc878de",
+      "samples_us": [
+        32.271,
+        33.379,
+        32.867,
+        32.754,
+        32.657,
+        32.69,
+        32.706,
+        32.726,
+        32.718
+      ],
+      "warmup": 5,
+      "launches_per_sample": 20,
+      "median_us": 32.718
+    },
+    {
+      "elements": 1048576,
+      "tile": 2048,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "1048576",
+          "2048",
+          "20",
+          "2",
+          "20"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[8.86,9.372,8.861,8.841,8.872,8.865,8.861,8.877,8.87],\"warmup\":5,\"launches_per_sample\":20}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "98f3413fb03c478738945e314e151131267f4ed7a24489a351c25bf526360d97",
+      "samples_us": [
+        8.86,
+        9.372,
+        8.861,
+        8.841,
+        8.872,
+        8.865,
+        8.861,
+        8.877,
+        8.87
+      ],
+      "warmup": 5,
+      "launches_per_sample": 20,
+      "median_us": 8.865
+    },
+    {
+      "elements": 1048576,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/opt/atomgit/kernelswarm_npu/build/ks_kernel",
+          "1048576",
+          "4096",
+          "20",
+          "2",
+          "20"
+        ],
+        "returncode": 0,
+        "stdout": "{\"samples_us\":[6.311,6.779,6.362,6.177,6.186,6.376,6.1,6.384,6.152],\"warmup\":5,\"launches_per_sample\":20}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "019ec9f2675cc1b7a8795160ab31785a2ea80ce2b032f6e3a901bd23da355c8a",
+      "samples_us": [
+        6.311,
+        6.779,
+        6.362,
+        6.177,
+        6.186,
+        6.376,
+        6.1,
+        6.384,
+        6.152
+      ],
+      "warmup": 5,
+      "launches_per_sample": 20,
+      "median_us": 6.311
+    }
+  ],
+  "passed": true,
+  "best": {
+    "tile": 4096,
+    "cores": 20,
+    "buffers": 2,
+    "median_us": 6.311
+  },
+  "baseline_us": 32.718,
+  "best_us": 6.311,
+  "speedup": 5.1842814134051665,
+  "sources": [
+    {
+      "path": "main.asc",
+      "sha256": "aa69e03e7c6e7da8d7cab58d5be57bf05478f2c522a537715aa278616f4ea8fe"
+    },
+    {
+      "path": "kernel.asc",
+      "sha256": "5de810a850d2dea17d128910f28acb2ebfca2f28e0723286116b6c0ef9c49bf8"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "b42e84ee87c3a3e303db4daa348e998246c86b28d9be189c3c732dec5a250060"
+    },
+    {
+      "path": "run_npu.py",
+      "sha256": "70696519b8a5141718c369bee400c1c786d2a1d6da1bb85728abfb0e3199faf2"
+    }
+  ]
+}

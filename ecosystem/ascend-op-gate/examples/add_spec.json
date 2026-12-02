@@ -1,0 +1,8 @@
+{
+  "operator": "add",
+  "shape": [8, 1024],
+  "dtype": "float32",
+  "atol": 1e-5,
+  "rtol": 1e-5,
+  "seed": 20261126
+}

@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+const runtime='C:/Users/hb/.cache/codex-runtimes/codex-primary-runtime/dependencies';
+const {PresentationFile,FileBlob}=await import(pathToFileURL(runtime+'/node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs').href);
+const input=process.argv[2]||'deliverables/v1.2/KernelSwarm_复赛答辩_官方模板版.pptx';
+const deck=await PresentationFile.importPptx(await FileBlob.load(input));
+const inspect=await deck.inspect({kind:'slide,textbox,image,table,notes',maxChars:100000});
+await fs.writeFile('.build/release-deck-inspect.ndjson',inspect.ndjson);
+console.log('Imported slides:',deck.slides.items.length);
+await fs.writeFile('.build/release-deck-import.webp',new Uint8Array(await (await deck.export({format:'webp',montage:true,scale:.5})).arrayBuffer()));

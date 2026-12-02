@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" font-family="SimHei, Heiti SC, sans-serif">
+  <rect width="1280" height="760" fill="#08090b"/>
+  <text x="64" y="64" fill="#f0f0fa" font-size="30" font-family="SimSun, Songti SC, serif">KernelSwarm 系统架构</text>
+  <text x="64" y="96" fill="#a9a9b2" font-size="15">本地优先 · openJiuwen 工作流 · 真实数值验证 · 可审计交付</text>
+
+  <!-- Browser -->
+  <rect x="64" y="132" width="330" height="92" fill="none" stroke="#787b83" stroke-width="1.5"/>
+  <text x="84" y="168" fill="#f0f0fa" font-size="18">浏览器 Web UI</text>
+  <text x="84" y="196" fill="#a9a9b2" font-size="13">任务输入 · 阶段展示 · 审批 · 事件 · 产物下载</text>
+
+  <!-- HTTP -->
+  <line x1="394" y1="178" x2="474" y2="178" stroke="#787b83" stroke-width="1.5"/>
+  <polygon points="474,178 464,173 464,183" fill="#787b83"/>
+  <text x="402" y="168" fill="#a9a9b2" font-size="12">HTTP</text>
+
+  <rect x="474" y="132" width="330" height="92" fill="none" stroke="#787b83" stroke-width="1.5"/>
+  <text x="494" y="168" fill="#f0f0fa" font-size="18">本地 HTTP 服务</text>
+  <text x="494" y="196" fill="#a9a9b2" font-size="13">127.0.0.1 · 同源校验 · 任务 API</text>
+
+  <!-- TaskStore -->
+  <rect x="886" y="132" width="330" height="92" fill="none" stroke="#787b83" stroke-width="1.5"/>
+  <text x="906" y="168" fill="#f0f0fa" font-size="18">TaskStore</text>
+  <text x="906" y="196" fill="#a9a9b2" font-size="13">task.json 原子快照 · 锁 · 恢复</text>
+  <line x1="804" y1="178" x2="886" y2="178" stroke="#787b83" stroke-width="1.5"/>
+  <text x="816" y="168" fill="#a9a9b2" font-size="12">状态</text>
+
+  <!-- Workflow -->
+  <rect x="64" y="280" width="710" height="150" fill="none" stroke="#f0f0fa" stroke-width="1.5"/>
+  <text x="84" y="316" fill="#f0f0fa" font-size="18">openJiuwen Workflow</text>
+  <text x="84" y="344" fill="#a9a9b2" font-size="13">Workflow · WorkflowComponent · WorkflowCard · Start · End · create_workflow_session</text>
+
+  <rect x="84" y="366" width="310" height="44" fill="#14161a" stroke="#34363b"/>
+  <text x="96" y="393" fill="#f0f0fa" font-size="14">审批前：spec → prior → design</text>
+
+  <rect x="420" y="366" width="334" height="44" fill="#14161a" stroke="#34363b"/>
+  <text x="432" y="393" fill="#f0f0fa" font-size="14">审批后：implement → verify → optimize → deliver</text>
+
+  <!-- Domain -->
+  <rect x="64" y="474" width="710" height="118" fill="none" stroke="#787b83" stroke-width="1.5"/>
+  <text x="84" y="508" fill="#f0f0fa" font-size="18">领域执行层</text>
+  <text x="84" y="536" fill="#a9a9b2" font-size="13">规格解析 · FP64 参考 · 精度门禁 · 候选采样 · 工程与清单生成</text>
+  <text x="84" y="562" fill="#a9a9b2" font-size="13">NumPy 真实计算；精度不通过不进入性能比较</text>
+
+  <line x1="419" y1="430" x2="419" y2="474" stroke="#787b83" stroke-width="1.5"/>
+  <polygon points="419,474 414,464 424,464" fill="#787b83"/>
+
+  <!-- Evidence -->
+  <rect x="886" y="280" width="330" height="312" fill="none" stroke="#787b83" stroke-width="1.5"/>
+  <text x="906" y="316" fill="#f0f0fa" font-size="18">产物与证据</text>
+  <text x="906" y="348" fill="#a9a9b2" font-size="13">manifest.json（SHA-256）</text>
+  <text x="906" y="374" fill="#a9a9b2" font-size="13">precision.json · benchmark.json</text>
+  <text x="906" y="400" fill="#a9a9b2" font-size="13">workflow_receipts.json</text>
+  <text x="906" y="426" fill="#a9a9b2" font-size="13">repository_references.json</text>
+  <text x="906" y="452" fill="#a9a9b2" font-size="13">工程 ZIP · 经验记录</text>
+  <text x="906" y="492" fill="#74767e" font-size="12">每任务独立目录</text>
+  <text x="906" y="514" fill="#74767e" font-size="12">清单不含自身哈希，避免自引用</text>
+
+  <line x1="774" y1="355" x2="886" y2="355" stroke="#787b83" stroke-width="1.5"/>
+  <polygon points="886,355 876,350 876,360" fill="#787b83"/>
+
+  <!-- NPU -->
+  <rect x="64" y="632" width="1152" height="96" fill="none" stroke="#34363b" stroke-dasharray="6 5"/>
+  <text x="84" y="668" fill="#f0f0fa" font-size="16">独立 NPU 路径</text>
+  <text x="84" y="696" fill="#a9a9b2" font-size="13">Ascend C 工程（Add / ReLU） → 910B4 / CANN 9.2.1 与 A3 910_9362 / CANN 9.3.0 实机运行 → 原始 JSON 只读留档 → 证据页展示</text>
+  <text x="84" y="718" fill="#74767e" font-size="12">网页任务为本地 CPU 执行，不自动调度远程 NPU；跨设备比较需通过条件门禁</text>
+  <line x1="419" y1="592" x2="419" y2="632" stroke="#34363b" stroke-dasharray="6 5"/>
+</svg>

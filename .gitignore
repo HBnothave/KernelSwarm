@@ -1,0 +1,16 @@
+.venv/
+.build/
+.venv-demo/
+workspace/
+deliverables/
+materials/
+templates/
+logs/
+.hallmark/
+.arts/
+.security/
+.pytest_cache/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store

@@ -1,0 +1,177 @@
+{
+  "schema": "kernelswarm-repos-v1",
+  "indexed_at": "2026-11-26T13:00:00.130270+00:00",
+  "repositories": [
+    {
+      "id": "ops-math",
+      "platform": "GitCode",
+      "owner": "cann",
+      "name": "ops-math",
+      "purpose": "数学算子、Add 与逐元素计算",
+      "tags": [
+        "Add",
+        "math",
+        "逐元素",
+        "加法"
+      ],
+      "url": "https://gitcode.com/cann/ops-math",
+      "checked_at": "2026-11-26T12:59:54.442088+00:00",
+      "status": "indexed",
+      "commit": "ff60290a47990d2802388410769fda7e46754f66",
+      "indexed_at": "2026-11-26T12:59:54.442088+00:00",
+      "indexed_paths": 5465,
+      "tree_sha256": "a28c376be2b1135d0e05f6e5d319474191ffcc7a88e32aa50c92a7a1d188abd2",
+      "license": "请查阅该 commit 下的 LICENSE；本索引不包含第三方源码正文"
+    },
+    {
+      "id": "ops-nn",
+      "platform": "GitCode",
+      "owner": "cann",
+      "name": "ops-nn",
+      "purpose": "神经网络算子与激活函数",
+      "tags": [
+        "ReLU",
+        "GELU",
+        "activation",
+        "激活"
+      ],
+      "url": "https://gitcode.com/cann/ops-nn",
+      "checked_at": "2026-11-26T12:59:54.442348+00:00",
+      "status": "indexed",
+      "commit": "419688555d0c4f1a0e8ece486e949bef379b5eed",
+      "indexed_at": "2026-11-26T12:59:54.442348+00:00",
+      "indexed_paths": 7784,
+      "tree_sha256": "4ed37b197b1bb592a5cfc2ce8563248c2f68ea8e9d18a5e39393182c377ac793",
+      "license": "请查阅该 commit 下的 LICENSE；本索引不包含第三方源码正文"
+    },
+    {
+      "id": "ops-transformer",
+      "platform": "GitCode",
+      "owner": "cann",
+      "name": "ops-transformer",
+      "purpose": "Transformer 与融合算子参考",
+      "tags": [
+        "attention",
+        "moe",
+        "融合",
+        "transformer"
+      ],
+      "url": "https://gitcode.com/cann/ops-transformer",
+      "checked_at": "2026-11-26T12:59:54.442494+00:00",
+      "status": "indexed",
+      "commit": "0a2cb606c92691d4f921a69c2b70cf66ab6db755",
+      "indexed_at": "2026-11-26T12:59:54.442494+00:00",
+      "indexed_paths": 3660,
+      "tree_sha256": "383a0a63928c7c8811871bdc22f95dbc5e8fbf7495c908cac51ade07be023d24",
+      "license": "请查阅该 commit 下的 LICENSE；本索引不包含第三方源码正文"
+    },
+    {
+      "id": "asc-devkit",
+      "platform": "GitCode",
+      "owner": "cann",
+      "name": "asc-devkit",
+      "purpose": "Ascend C 开发工具、API 与样例",
+      "tags": [
+        "AscendC",
+        "tiling",
+        "API",
+        "工具"
+      ],
+      "url": "https://gitcode.com/cann/asc-devkit",
+      "checked_at": "2026-11-26T12:59:54.442749+00:00",
+      "status": "indexed",
+      "commit": "6b5af2aa802535cf5d0951287b53098d13593476",
+      "indexed_at": "2026-11-26T12:59:54.442749+00:00",
+      "indexed_paths": 3794,
+      "tree_sha256": "7d9a621e57b60eb533cc624d76bba02d38728d863fb35641fb005390d6a41dde",
+      "license": "请查阅该 commit 下的 LICENSE；本索引不包含第三方源码正文"
+    },
+    {
+      "id": "gitee-api",
+      "platform": "Gitee",
+      "owner": "ascend",
+      "name": "ascendc-api-adv",
+      "purpose": "高阶 API 历史实现；仓库已标注停止维护",
+      "tags": [
+        "API",
+        "GELU",
+        "Softmax",
+        "Matmul"
+      ],
+      "maintenance": "停止维护；仅作历史参考",
+      "url": "https://gitee.com/ascend/ascendc-api-adv",
+      "checked_at": "2026-11-26T12:59:55.897015+00:00",
+      "status": "indexed",
+      "commit": "c7dfa2d901a314e1ae69e9cef850057593f2a58b",
+      "indexed_at": "2026-11-26T12:59:55.897015+00:00",
+      "indexed_paths": 500,
+      "tree_sha256": "98a5263ff2be2d9571cfb37bc4c193731d9d0ca037d2e6ea04e04aacb34516db",
+      "license": "请查阅该 commit 下的 LICENSE；本索引不包含第三方源码正文"
+    },
+    {
+      "id": "gitee-samples",
+      "platform": "Gitee",
+      "owner": "ascend",
+      "name": "samples",
+      "purpose": "Ascend 开发样例；与 GitHub 入口分别记录版本",
+      "tags": [
+        "Add",
+        "AscendC",
+        "sample",
+        "样例"
+      ],
+      "url": "https://gitee.com/ascend/samples",
+      "checked_at": "2026-11-26T12:59:56.215784+00:00",
+      "status": "indexed",
+      "commit": "6511a5f4a45a1f68bd5e617989e68560f2f35cd6",
+      "indexed_at": "2026-11-26T12:59:56.215784+00:00",
+      "indexed_paths": 2367,
+      "tree_sha256": "35cca077c093922371895f9e9360836750ec478cdbc596a6b3f6a043fe1c1d0d",
+      "license": "请查阅该 commit 下的 LICENSE；本索引不包含第三方源码正文"
+    },
+    {
+      "id": "github-samples",
+      "platform": "GitHub",
+      "owner": "Ascend",
+      "name": "samples",
+      "purpose": "ACL 与自定义算子样例",
+      "tags": [
+        "Add",
+        "AscendC",
+        "sample",
+        "样例"
+      ],
+      "url": "https://github.com/Ascend/samples",
+      "checked_at": "2026-11-26T12:59:56.649374+00:00",
+      "status": "indexed",
+      "commit": "fc2aea93e48be8f8cee51d0c6c1b13a08155f83a",
+      "indexed_at": "2026-11-26T12:59:56.649374+00:00",
+      "indexed_paths": 665,
+      "tree_sha256": "03d0f6dbe74598e4d80e034ce84d19f51a497342253e8ab960440f71a8743029",
+      "license": "请查阅该 commit 下的 LICENSE；本索引不包含第三方源码正文"
+    },
+    {
+      "id": "pytorch",
+      "platform": "GitHub",
+      "owner": "Ascend",
+      "name": "pytorch",
+      "purpose": "TorchNPU 适配、测试及版本配套",
+      "tags": [
+        "torch_npu",
+        "pytorch",
+        "profiling",
+        "框架"
+      ],
+      "url": "https://github.com/Ascend/pytorch",
+      "checked_at": "2026-11-26T12:59:56.772832+00:00",
+      "status": "indexed",
+      "commit": "03a98fc2994988e6c98ecd4667460073dc09e84a",
+      "indexed_at": "2026-11-26T12:59:56.772832+00:00",
+      "indexed_paths": 499,
+      "tree_sha256": "837c06a8d7616bfa2fbf5d48a316c0ba340e88099afa87c97e825dfb78ab9423",
+      "license": "请查阅该 commit 下的 LICENSE；本索引不包含第三方源码正文"
+    }
+  ],
+  "entries": [],
+  "index_sha256": "6ddaa164fd4e8e1969d8d216e0db4750624e6150ef8b5593af5e10b92e9a5b8e"
+}

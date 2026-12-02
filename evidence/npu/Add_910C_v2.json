@@ -1,0 +1,1435 @@
+{
+  "schema": "kernelswarm-npu-v2",
+  "source": "npu_measured",
+  "operator": "Add",
+  "dtype": "float32",
+  "shape": [
+    1048576
+  ],
+  "created_at": "2026-11-26T13:09:48.655500+00:00",
+  "environment": {
+    "platform": "Linux-5.10.0-182.0.0.95.r2220_156.hce2.aarch64-aarch64-with-glibc2.39",
+    "python": "3.12.9 (main, Mar  3 2026, 01:44:51) [GCC 13.3.0]",
+    "cann_home": "/home/developer/Ascend/cann-9.3.0",
+    "device_id": 1,
+    "expected_soc": "",
+    "npu_smi": {
+      "args": [
+        "npu-smi",
+        "info"
+      ],
+      "returncode": 0,
+      "stdout": "+------------------------------------------------------------------------------------------------+\n| npu-smi 25.5.5                   Version: 25.5.5                                               |\n+---------------------------+---------------+----------------------------------------------------+\n| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|\n| Chip  Phy-ID              | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |\n+===========================+===============+====================================================+\n| 3     Ascend910           | Alarm         | 172.2       53                0    / 0             |\n| 0     6                   | 0000:0A:00.0  | 0           0    / 0          3148 / 65536         |\n+------------------------------------------------------------------------------------------------+\n| 3     Ascend910           | OK            | -           53                0    / 0             |\n| 1     7                   | 0000:0B:00.0  | 0           0    / 0          2878 / 65536         |\n+===========================+===============+====================================================+\n+---------------------------+---------------+----------------------------------------------------+\n| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |\n+===========================+===============+====================================================+\n| No running processes found in NPU 3                                                            |\n+===========================+===============+====================================================+\n",
+      "stderr": ""
+    },
+    "compiler": {
+      "args": [
+        "bisheng",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "2026-10-20T11:50:49+08:00 clang version 15.0.5 (clang-5c68a1cb1231 flang-5c68a1cb1231)\nTarget: aarch64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /home/developer/Ascend/cann-9.3.0/bin\n",
+      "stderr": ""
+    },
+    "soc_name": "Ascend910_9362"
+  },
+  "workload": {
+    "seed": 20261126,
+    "generator": "numpy.default_rng(seed+elements), uniform(-5,5), FP32, x[0]=0",
+    "numpy_version": "1.26.4",
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "same_inputs_per_candidate": true
+  },
+  "measurement": {
+    "timer": "aclrtEventElapsedTime",
+    "warmup": 5,
+    "samples": 9,
+    "launches_per_sample": 20,
+    "scope": "device event duration per launch in a serial batch; excludes host allocation and transfer"
+  },
+  "build": [
+    {
+      "args": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build",
+        "-DKS_RELU=OFF"
+      ],
+      "returncode": 0,
+      "stdout": "-- System processor: aarch64\n-- CMAKE_ASC_COMPILER: /home/developer/Ascend/cann-9.3.0/bin/bisheng\n-- ASCEND_CANN_PACKAGE_LINUX_PATH: /home/developer/Ascend/cann-9.3.0/aarch64-linux\n-- CMAKE_ASC_LLD_LINKER: /home/developer/Ascend/cann-9.3.0/aarch64-linux/ccec_compiler/bin/ld.lld\n-- The CXX compiler identification is GNU 13.3.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/c++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Configuring done\n-- Generating done\n-- Build files have been written to: /mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "cmake",
+        "--build",
+        "build",
+        "-j2"
+      ],
+      "returncode": 0,
+      "stdout": "[ 50%] Building ASC object CMakeFiles/ks_kernel.dir/main.asc.o\n[100%] Linking ASC executable ks_kernel\n[100%] Built target ks_kernel\n",
+      "stderr": ""
+    }
+  ],
+  "cases": [
+    {
+      "elements": 1,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "1",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.4,19.78,27.58,23.42,25.4,19.94,25,26.52,13.38],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "100387089a7fc7cfea2695bf36d24cafee710d66511e4db7eea59ddda89abf65",
+      "max_abs_error": 0.0,
+      "output_sha256": "7973bd4392d4e63cd43795fb2fd967ab2df316770360776c2e67fa6b9a71d01a",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.4,
+        19.78,
+        27.58,
+        23.42,
+        25.4,
+        19.94,
+        25,
+        26.52,
+        13.38
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 23.42
+    },
+    {
+      "elements": 2,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "2",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.72,13.56,25.86,17.88,13.44,17.86,13.24,26.12,18.02],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "7a1cf77b7b4faee371f9e5046456a517dd0c0d15e835cc2a38dddb9fcda9da93",
+      "max_abs_error": 0.0,
+      "output_sha256": "b1ba30f57f7fe6ea66ff1b66529eab374f97018dbbc9c9f30a749637b8f1c810",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.72,
+        13.56,
+        25.86,
+        17.88,
+        13.44,
+        17.86,
+        13.24,
+        26.12,
+        18.02
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 17.86
+    },
+    {
+      "elements": 3,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "3",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.52,19.7,19.68,13.74,19.18,13.48,17.84,13.3,21.2],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "8bc764bed52bc27f8dca98ed1d307736da5b59a8db2dc8f847a5911cf3de0f95",
+      "max_abs_error": 0.0,
+      "output_sha256": "a122809534a15f7ebc20bf19ceca7cd2d097631a1c75bb223ef2bbd6b0dc0389",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.52,
+        19.7,
+        19.68,
+        13.74,
+        19.18,
+        13.48,
+        17.84,
+        13.3,
+        21.2
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 17.84
+    },
+    {
+      "elements": 7,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "7",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.72,19.98,26.02,19.98,17.96,13.32,38.92,25.58,25.06],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "d01f640d69f1b0affd7c8f96897c050fbab29caf03706ddb3956c877c11a7563",
+      "max_abs_error": 2.384185791015625e-07,
+      "output_sha256": "fd82012c6552c22d4fa95833d9747b747f6d3f442cf07a73bbd025ddff297747",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.72,
+        19.98,
+        26.02,
+        19.98,
+        17.96,
+        13.32,
+        38.92,
+        25.58,
+        25.06
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 19.98
+    },
+    {
+      "elements": 8,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "8",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.54,14.1,20.96,13.58,23.44,13.3,23.56,17.7,13.3],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "66fed2a78c187d9b8d66f0f4716986b073b299cfc67940b5a950eb133f306203",
+      "max_abs_error": 2.384185791015625e-07,
+      "output_sha256": "5382bdcf7f3b0b54fe33d2e114201496c9d129cc46f6044e337bd4d163a9ab74",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.54,
+        14.1,
+        20.96,
+        13.58,
+        23.44,
+        13.3,
+        23.56,
+        17.7,
+        13.3
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 14.1
+    },
+    {
+      "elements": 9,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "9",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.5,22.98,20,17.88,13.54,20.38,13.38,18.12,13.2],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "f1d04e2548d37f8aad205c7998217b78a07a0885053d4276d1b025c75da30afa",
+      "max_abs_error": 2.384185791015625e-07,
+      "output_sha256": "498a472b4d681b6962178e91e20ad6c24ba50f32dd3685b78f192262831d4111",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.5,
+        22.98,
+        20,
+        17.88,
+        13.54,
+        20.38,
+        13.38,
+        18.12,
+        13.2
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 17.88
+    },
+    {
+      "elements": 15,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "15",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.8,14.36,20.3,19.82,25.1,19.86,17.94,13.38,19.72],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "39fe244e768fdf250da41f1af0baa02e65a7d7c2624621a8ef37c4537004738b",
+      "max_abs_error": 2.384185791015625e-07,
+      "output_sha256": "247ad9003905d025ff82ac3e6c77d2caa0520a7913f84a19a3ce88cd2a43a244",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.8,
+        14.36,
+        20.3,
+        19.82,
+        25.1,
+        19.86,
+        17.94,
+        13.38,
+        19.72
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 19.72
+    },
+    {
+      "elements": 16,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "16",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.56,21.02,22.72,20.84,20.58,21.2,20.9,20.72,20.6],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "6e3788691ca6bb63b75fc6e59d8ab4852b2268951952f4b9073484534c85a829",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "e9659129a94bfd31bd427eef5064d32eee597e63f804d2572f9b3dde92b31773",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.56,
+        21.02,
+        22.72,
+        20.84,
+        20.58,
+        21.2,
+        20.9,
+        20.72,
+        20.6
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 20.84
+    },
+    {
+      "elements": 17,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "17",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.78,18.36,22.48,13.56,21.72,13.6,21.68,13.4,13.18],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "78368810424657c9a6baadb4659bde0e67a4868a1558668bd352713f66fc851e",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "51d28d7109e179bceab938fed0fdf0e40bd1dcc8d6b1237d99c77df907b7cd58",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.78,
+        18.36,
+        22.48,
+        13.56,
+        21.72,
+        13.6,
+        21.68,
+        13.4,
+        13.18
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 13.78
+    },
+    {
+      "elements": 31,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "31",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.74,18.9,19.02,18.86,18.5,18.68,18.64,18.76,18.58],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "43fe196f89596754edd70ad6911fdd4539e67b5d699c43161ab0558ec87e30da",
+      "max_abs_error": 2.384185791015625e-07,
+      "output_sha256": "6dde6100420f955d0870a0a8d93fc5aa06ec41fbf3770fd204fb54101005390f",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.74,
+        18.9,
+        19.02,
+        18.86,
+        18.5,
+        18.68,
+        18.64,
+        18.76,
+        18.58
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 18.68
+    },
+    {
+      "elements": 32,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "32",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.84,22.1,22.18,21.86,13.72,21.9,13.66,20.3,17.86],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "b3b3abd37f8e8976d835161b75f4ffabef484789a2c2689838b06ae17ca74088",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "33fc970fc88377a703e00c4fc84706f2c5e4091be3527d7e00673f4773ff72cc",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.84,
+        22.1,
+        22.18,
+        21.86,
+        13.72,
+        21.9,
+        13.66,
+        20.3,
+        17.86
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 20.3
+    },
+    {
+      "elements": 33,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "33",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.74,13.94,19.04,13.62,13.46,13.58,13.8,13.58,19.16],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "695bc4f4093c79c18e75ad645679d93644c690a5bbeb51d7150e11b040efdd29",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "ee769ebb432584b21c0865a6f6bb673f7e30cd4b25c85621913160a9b39c2717",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.74,
+        13.94,
+        19.04,
+        13.62,
+        13.46,
+        13.58,
+        13.8,
+        13.58,
+        19.16
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 13.74
+    },
+    {
+      "elements": 63,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "63",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.8,18.78,18.72,20.3,13.46,18.72,18.56,18.36,18.2],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "2ee45df3d45521db033ddaee34d2c12e7c45b828c32b50670e5b96340c6c306d",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "4cf9434d6102fc78f829d08fdde3d352a539a04a9563b96ce31f68366ca5ba08",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.8,
+        18.78,
+        18.72,
+        20.3,
+        13.46,
+        18.72,
+        18.56,
+        18.36,
+        18.2
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 18.56
+    },
+    {
+      "elements": 64,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "64",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.7,19.4,27.48,19.16,19.24,23.94,19.06,17.64,13.54],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "fcbf4127d11a7e5d258c7df268d3f724140e672c6bb6092350a106de4d0f92c7",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "728d2144fb7d3be8c3c4a439c416fdfb568a59fc6476f720ce3fd12ce067390c",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.7,
+        19.4,
+        27.48,
+        19.16,
+        19.24,
+        23.94,
+        19.06,
+        17.64,
+        13.54
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 19.16
+    },
+    {
+      "elements": 65,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "65",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.52,19.5,25.32,17.7,19.1,17.98,19.08,19.08,17.58],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "45406bbbd11080e4ea789e5d445bbbcfcdd9db8d7e36b2a3828f8d0b2dc9bdf0",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "c78fb0d2d9fd8119447ffef6abbe95254fffa2c81a24275402e5cd55d53a5c27",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.52,
+        19.5,
+        25.32,
+        17.7,
+        19.1,
+        17.98,
+        19.08,
+        19.08,
+        17.58
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 19.08
+    },
+    {
+      "elements": 127,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "127",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.64,21.08,21.1,19.88,19.28,19.42,19.36,19.2,19.28],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "8ca2670086b3596000b1c3981bcbe7b0243e659ce9551d76b10250fb7ce8bbaf",
+      "max_abs_error": 2.384185791015625e-07,
+      "output_sha256": "1231f7fe9a372baaba878a1b9aa472b88eaa177a3f96791a020406bd70e56162",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.64,
+        21.08,
+        21.1,
+        19.88,
+        19.28,
+        19.42,
+        19.36,
+        19.2,
+        19.28
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 19.36
+    },
+    {
+      "elements": 128,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "128",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.54,13.9,24.92,19.52,17.6,13.6,23.18,17.46,13.06],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "c6445b5cc6246b9563c5617bcfb33e19741bf44e11d78e949f306f1d10ecb840",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "42b2a1e06854db8b59cec7071aed811c6c249ab94c397c38c87d6db49b8d05ac",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.54,
+        13.9,
+        24.92,
+        19.52,
+        17.6,
+        13.6,
+        23.18,
+        17.46,
+        13.06
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 17.46
+    },
+    {
+      "elements": 129,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "129",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.76,19.68,19.5,13.86,19.4,13.5,19.32,17.58,13.34],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "a6f75a5b9e58694f71ca5b6e72c0415bcebe24e880f5a5418b48854bca863903",
+      "max_abs_error": 2.384185791015625e-07,
+      "output_sha256": "aa9e4998f50df65c1a26e33bbea37ba496171f56e6078d434c8604a6c0dc45b1",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.76,
+        19.68,
+        19.5,
+        13.86,
+        19.4,
+        13.5,
+        19.32,
+        17.58,
+        13.34
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 17.58
+    },
+    {
+      "elements": 255,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "255",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.74,19.5,26.76,23.62,17.72,13.56,24.68,23.42,24.92],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "ee2b6a85815e620eae6881aed4bd6e43644ad0290f01e7ccfb00ebd5bd30a68a",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "3396f664ed4f2e907dceb2c1bcef5e4b94986d79d1993cc6d18ce974cdefb654",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.74,
+        19.5,
+        26.76,
+        23.62,
+        17.72,
+        13.56,
+        24.68,
+        23.42,
+        24.92
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 23.42
+    },
+    {
+      "elements": 256,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "256",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.72,20.68,21.76,20.46,20.44,20.34,20.32,22.06,23.7],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "869aec0d5da10507b8e9d3b5a782823b5a088b64d73c82c3382bd1fc5c803c5a",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "3a004d1992859c03778603dbfe710d0f2ec9da63fa1d217f2498efba6ab00212",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.72,
+        20.68,
+        21.76,
+        20.46,
+        20.44,
+        20.34,
+        20.32,
+        22.06,
+        23.7
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 20.46
+    },
+    {
+      "elements": 257,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "257",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[14.12,20.84,21.86,23.1,20.98,13.76,20.5,20.7,17.66],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "29e294c0fc6f4f3336d39fbc0e81c0f49c1f144424028b6f2485e4727ab9ef65",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "618de3c6d0cbd9194a8b802eb466f84e8c48c7e9767174574f70f0d40af4ad80",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        14.12,
+        20.84,
+        21.86,
+        23.1,
+        20.98,
+        13.76,
+        20.5,
+        20.7,
+        17.66
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 20.7
+    },
+    {
+      "elements": 1023,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "1023",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.82,19.6,19.44,31.34,13.52,13.44,19.02,13.32,25.74],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "2a3cf605fe2d264f064e2102b86cf28970a408ce3863719ea93d72417bb4d094",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "8bc66b05026e3cfe8f8de4b4334a3de6c0cd7570d6957c12d8a470229b3d5ed8",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.82,
+        19.6,
+        19.44,
+        31.34,
+        13.52,
+        13.44,
+        19.02,
+        13.32,
+        25.74
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 19.02
+    },
+    {
+      "elements": 1024,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "1024",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.54,22.38,22.6,20.6,20.46,20.52,20.38,20.26,20.4],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "53dfa5bfbe5b5389d815e6c9d29ff16e12d15f1b47c483a4f6f927f697daf8c6",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "1ea726ecb905978e44155a58fe17af0b4281131d86b145e08df9a567ab939558",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.54,
+        22.38,
+        22.6,
+        20.6,
+        20.46,
+        20.52,
+        20.38,
+        20.26,
+        20.4
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 20.46
+    },
+    {
+      "elements": 1025,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "1025",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.78,19.98,29,17.86,13.48,18.02,13.32,23.4,13.18],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "3b031e96add51a4f1360e3077ccf301f0c96373c843c048528069e8d11beb636",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "24d9bb04be45cdc58e193099442d44939ede7613b0d7d2cdc0827cace4638c64",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.78,
+        19.98,
+        29,
+        17.86,
+        13.48,
+        18.02,
+        13.32,
+        23.4,
+        13.18
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 17.86
+    },
+    {
+      "elements": 2047,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "2047",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.86,19.78,19.56,25.08,17.98,13.4,19.44,24.82,25.22],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "2ce66fbc613a9261c48b446f7959d28426aeefc737bd4045ddae3d40f8b07f39",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "e2652549ce93d2fef98be7c0e5f27246bd484e1aa08a6a430ae2b0918ea44cd5",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.86,
+        19.78,
+        19.56,
+        25.08,
+        17.98,
+        13.4,
+        19.44,
+        24.82,
+        25.22
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 19.56
+    },
+    {
+      "elements": 2048,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "2048",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.58,19.36,28.4,18.12,13.12,17.28,13.26,18.72,25.34],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "06d8a9da31aa42bef946d469e975a1a242d4f8106ecc917bb4d7f1d9d6425c0b",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "ddda8c9bea0fb3a99790905cae1403fe1a40d6e85463320c6c5ebfacc0ce9d30",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.58,
+        19.36,
+        28.4,
+        18.12,
+        13.12,
+        17.28,
+        13.26,
+        18.72,
+        25.34
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 18.12
+    },
+    {
+      "elements": 2049,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "2049",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.84,19.1,26.52,37.4,13.38,24.26,17.28,12.96,17.52],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "05b6399ea0ae93334e6eb9f32a09568508e60ee81316cd08cf733bf102c7a771",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "be7e097aca1e832e7632d9f9e8acb823e3679d559970ad4f47b8c50ed5ecb7e8",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.84,
+        19.1,
+        26.52,
+        37.4,
+        13.38,
+        24.26,
+        17.28,
+        12.96,
+        17.52
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 17.52
+    },
+    {
+      "elements": 4095,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "4095",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.66,18.7,18.56,18.5,20.24,13.68,18.2,18.26,18.1],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "adcddc3f6ad4fcb2268762a9f97320a2245ee5354193a698a17c44c21b7a6ded",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "bb09c5577764806f70ab674a77c6b6f23a77446244b7884903ecaac1e9bed8a7",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.66,
+        18.7,
+        18.56,
+        18.5,
+        20.24,
+        13.68,
+        18.2,
+        18.26,
+        18.1
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 18.26
+    },
+    {
+      "elements": 4096,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "4096",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.84,22.86,22.74,23.16,17.82,18.66,18.46,20.72,17.86],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "72b6bf57e1a910d7a7254a490672100bd7bdaccc76bbcd097ca464b7cc2eb024",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "be7ef78c2c5fb07e62cab25fabf95ced694edfd5fec433779e763032c3ba6ffa",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.84,
+        22.86,
+        22.74,
+        23.16,
+        17.82,
+        18.66,
+        18.46,
+        20.72,
+        17.86
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 18.66
+    },
+    {
+      "elements": 4097,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "4097",
+          "4096",
+          "20",
+          "2",
+          "1"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[13.8,19.24,19.34,13.66,17.54,13.4,17.5,13.28,24.78],\"warmup\":5,\"launches_per_sample\":1}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "6bb8d2d9f1577f81b396cf6e1131b9d3848a47ae00e92162cbe9e1a1b00186be",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "02ce444016e1359fad6cc23d7a7fbddfb9f37d5d52b455319361955ab48531ab",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        13.8,
+        19.24,
+        19.34,
+        13.66,
+        17.54,
+        13.4,
+        17.5,
+        13.28,
+        24.78
+      ],
+      "warmup": 5,
+      "launches_per_sample": 1,
+      "median_us": 17.5
+    }
+  ],
+  "candidates": [
+    {
+      "elements": 1048576,
+      "tile": 256,
+      "cores": 1,
+      "buffers": 1,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "1048576",
+          "256",
+          "1",
+          "1",
+          "20"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[1030.51,1030.34,1028.76,1029.11,1028.69,1028.72,1028.72,1028.69,1028.76],\"warmup\":5,\"launches_per_sample\":20}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "2add0efcdeff955581b892494f0188bf417312cbaca8cc3fe3ddd1fa881954e0",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "3ffbda34955c8cebff80fcd6b7cb0807a61e1880975dec40dc20ee91bcb716f7",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        1030.51,
+        1030.34,
+        1028.76,
+        1029.11,
+        1028.69,
+        1028.72,
+        1028.72,
+        1028.69,
+        1028.76
+      ],
+      "warmup": 5,
+      "launches_per_sample": 20,
+      "median_us": 1028.76
+    },
+    {
+      "elements": 1048576,
+      "tile": 1024,
+      "cores": 8,
+      "buffers": 1,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "1048576",
+          "1024",
+          "8",
+          "1",
+          "20"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[33.72,33.724,33.718,33.737,33.705,33.724,33.724,33.717,33.73],\"warmup\":5,\"launches_per_sample\":20}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "2add0efcdeff955581b892494f0188bf417312cbaca8cc3fe3ddd1fa881954e0",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "3ffbda34955c8cebff80fcd6b7cb0807a61e1880975dec40dc20ee91bcb716f7",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        33.72,
+        33.724,
+        33.718,
+        33.737,
+        33.705,
+        33.724,
+        33.724,
+        33.717,
+        33.73
+      ],
+      "warmup": 5,
+      "launches_per_sample": 20,
+      "median_us": 33.724
+    },
+    {
+      "elements": 1048576,
+      "tile": 2048,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "1048576",
+          "2048",
+          "20",
+          "2",
+          "20"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[8.516,8.806,8.523,8.814,8.505,8.537,8.512,8.529,8.51],\"warmup\":5,\"launches_per_sample\":20}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "2add0efcdeff955581b892494f0188bf417312cbaca8cc3fe3ddd1fa881954e0",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "3ffbda34955c8cebff80fcd6b7cb0807a61e1880975dec40dc20ee91bcb716f7",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        8.516,
+        8.806,
+        8.523,
+        8.814,
+        8.505,
+        8.537,
+        8.512,
+        8.529,
+        8.51
+      ],
+      "warmup": 5,
+      "launches_per_sample": 20,
+      "median_us": 8.523
+    },
+    {
+      "elements": 1048576,
+      "tile": 4096,
+      "cores": 20,
+      "buffers": 2,
+      "execution": {
+        "args": [
+          "/mnt/workspace/kernelswarm_review_20261126/kernelswarm_v2/build/ks_kernel",
+          "1048576",
+          "4096",
+          "20",
+          "2",
+          "20"
+        ],
+        "returncode": 0,
+        "stdout": "{\"soc_name\":\"Ascend910_9362\",\"device_id\":1,\"samples_us\":[6.734,7.139,7.38,7.004,7.46,7.372,8.106,7.395,6.99],\"warmup\":5,\"launches_per_sample\":20}\n",
+        "stderr": ""
+      },
+      "passed": true,
+      "input_sha256": "2add0efcdeff955581b892494f0188bf417312cbaca8cc3fe3ddd1fa881954e0",
+      "max_abs_error": 4.76837158203125e-07,
+      "output_sha256": "3ffbda34955c8cebff80fcd6b7cb0807a61e1880975dec40dc20ee91bcb716f7",
+      "soc_name": "Ascend910_9362",
+      "device_id": 1,
+      "samples_us": [
+        6.734,
+        7.139,
+        7.38,
+        7.004,
+        7.46,
+        7.372,
+        8.106,
+        7.395,
+        6.99
+      ],
+      "warmup": 5,
+      "launches_per_sample": 20,
+      "median_us": 7.372
+    }
+  ],
+  "passed": true,
+  "best": {
+    "tile": 4096,
+    "cores": 20,
+    "buffers": 2,
+    "median_us": 7.372
+  },
+  "baseline_us": 33.724,
+  "best_us": 7.372,
+  "speedup": 4.574606619641888,
+  "sources": [
+    {
+      "path": "main.asc",
+      "sha256": "af365b1f1c6be5fab361c23ce3ec986b03b555f8f394d47c8d12004fc64659c4"
+    },
+    {
+      "path": "kernel.asc",
+      "sha256": "d58e8cb0aac909934f5b4a75d974d750008bd48097f5e95a46c78d44835c971d"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "b42e84ee87c3a3e303db4daa348e998246c86b28d9be189c3c732dec5a250060"
+    },
+    {
+      "path": "run_npu.py",
+      "sha256": "ca3581483d4d27dfedda0d7b186b4ce806ec2a4903f99f3d15c462020ae18af1"
+    }
+  ]
+}

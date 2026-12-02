@@ -1,0 +1,518 @@
+{
+  "id": "ks-b4adaf1c7cfe",
+  "goal": "Add [8,1024] fp32",
+  "spec": {
+    "operator": "Add",
+    "shape": [
+      8,
+      1024
+    ],
+    "dtype": "float32",
+    "elements": 8192,
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "semantics": "elementwise, equal shape, no broadcasting",
+    "seed": 20261126
+  },
+  "status": "completed",
+  "created_at": "2026-11-26T16:53:08.926634+00:00",
+  "engine": "openjiuwen",
+  "fault": false,
+  "budget": 4,
+  "approval": {
+    "decision": "approved",
+    "at": "2026-11-26T16:53:09.860728+00:00",
+    "scope": "本地生成与 CPU 执行"
+  },
+  "cancelled": false,
+  "stages": [
+    {
+      "id": "spec",
+      "name": "规格",
+      "role": "规格 Agent",
+      "status": "done",
+      "duration_ms": 11.54
+    },
+    {
+      "id": "prior",
+      "name": "先验",
+      "role": "先验 Agent",
+      "status": "done",
+      "duration_ms": 130.77
+    },
+    {
+      "id": "design",
+      "name": "设计",
+      "role": "设计 Agent",
+      "status": "done",
+      "duration_ms": 8.24
+    },
+    {
+      "id": "implement",
+      "name": "实现",
+      "role": "实现 Agent",
+      "status": "done",
+      "duration_ms": 13.21
+    },
+    {
+      "id": "verify",
+      "name": "验证",
+      "role": "验证 Agent",
+      "status": "done",
+      "duration_ms": 20.91
+    },
+    {
+      "id": "optimize",
+      "name": "优化",
+      "role": "性能 Agent",
+      "status": "done",
+      "duration_ms": 29.31
+    },
+    {
+      "id": "deliver",
+      "name": "交付",
+      "role": "交付 Agent",
+      "status": "done",
+      "duration_ms": 15.34
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "time": "2026-11-26T16:53:09.617857+00:00",
+      "role": "规格 Agent",
+      "message": "开始规格阶段",
+      "stage": "spec"
+    },
+    {
+      "seq": 2,
+      "time": "2026-11-26T16:53:09.619105+00:00",
+      "role": "规格 Agent",
+      "message": "Add · [8, 1024] · FP32 · 8,192 元素"
+    },
+    {
+      "seq": 3,
+      "time": "2026-11-26T16:53:09.630233+00:00",
+      "role": "规格 Agent",
+      "message": "规格阶段完成",
+      "stage": "spec"
+    },
+    {
+      "seq": 4,
+      "time": "2026-11-26T16:53:09.635452+00:00",
+      "role": "先验 Agent",
+      "message": "开始先验阶段",
+      "stage": "prior"
+    },
+    {
+      "seq": 5,
+      "time": "2026-11-26T16:53:09.755678+00:00",
+      "role": "先验 Agent",
+      "message": "仓库索引命中 2587 条相关路径，已保存前 12 条的 commit、blob 摘要与链接；不自动采用外部实现"
+    },
+    {
+      "seq": 6,
+      "time": "2026-11-26T16:53:09.756419+00:00",
+      "role": "先验 Agent",
+      "message": "命中 1 条同算子 CPU 经验，仍需在当前形状重测"
+    },
+    {
+      "seq": 7,
+      "time": "2026-11-26T16:53:09.767180+00:00",
+      "role": "先验 Agent",
+      "message": "先验阶段完成",
+      "stage": "prior"
+    },
+    {
+      "seq": 8,
+      "time": "2026-11-26T16:53:09.772812+00:00",
+      "role": "设计 Agent",
+      "message": "开始设计阶段",
+      "stage": "design"
+    },
+    {
+      "seq": 9,
+      "time": "2026-11-26T16:53:09.781786+00:00",
+      "role": "设计 Agent",
+      "message": "设计阶段完成",
+      "stage": "design"
+    },
+    {
+      "seq": 10,
+      "time": "2026-11-26T16:53:09.785008+00:00",
+      "role": "Leader",
+      "message": "规格、先验和设计已就绪，请确认执行。无需 API 密钥。"
+    },
+    {
+      "seq": 11,
+      "time": "2026-11-26T16:53:09.860738+00:00",
+      "role": "指挥官",
+      "message": "已确认规格与设计，继续执行本地验证"
+    },
+    {
+      "seq": 12,
+      "time": "2026-11-26T16:53:09.873286+00:00",
+      "role": "实现 Agent",
+      "message": "开始实现阶段",
+      "stage": "implement"
+    },
+    {
+      "seq": 13,
+      "time": "2026-11-26T16:53:09.887192+00:00",
+      "role": "实现 Agent",
+      "message": "实现阶段完成",
+      "stage": "implement"
+    },
+    {
+      "seq": 14,
+      "time": "2026-11-26T16:53:09.892845+00:00",
+      "role": "验证 Agent",
+      "message": "开始验证阶段",
+      "stage": "verify"
+    },
+    {
+      "seq": 15,
+      "time": "2026-11-26T16:53:09.899123+00:00",
+      "role": "验证 Agent",
+      "message": "16 组边界与随机用例通过，最大绝对误差 4.768e-07"
+    },
+    {
+      "seq": 16,
+      "time": "2026-11-26T16:53:09.914554+00:00",
+      "role": "验证 Agent",
+      "message": "验证阶段完成",
+      "stage": "verify"
+    },
+    {
+      "seq": 17,
+      "time": "2026-11-26T16:53:09.921507+00:00",
+      "role": "性能 Agent",
+      "message": "开始优化阶段",
+      "stage": "optimize"
+    },
+    {
+      "seq": 18,
+      "time": "2026-11-26T16:53:09.940923+00:00",
+      "role": "性能 Agent",
+      "message": "CPU 实测 4 个候选，每个 3 次预热、9 次采样；保留通过精度验证的最佳候选"
+    },
+    {
+      "seq": 19,
+      "time": "2026-11-26T16:53:09.951718+00:00",
+      "role": "性能 Agent",
+      "message": "优化阶段完成",
+      "stage": "optimize"
+    },
+    {
+      "seq": 20,
+      "time": "2026-11-26T16:53:09.958297+00:00",
+      "role": "交付 Agent",
+      "message": "开始交付阶段",
+      "stage": "deliver"
+    },
+    {
+      "seq": 21,
+      "time": "2026-11-26T16:53:09.959590+00:00",
+      "role": "交付 Agent",
+      "message": "已沉淀当前设备经验，CPU 经验不作为 NPU 性能先验"
+    },
+    {
+      "seq": 22,
+      "time": "2026-11-26T16:53:09.974490+00:00",
+      "role": "交付 Agent",
+      "message": "交付阶段完成",
+      "stage": "deliver"
+    },
+    {
+      "seq": 23,
+      "time": "2026-11-26T16:53:09.977804+00:00",
+      "role": "Leader",
+      "message": "任务完成，验证结果与工程产物已打包，可下载复现"
+    }
+  ],
+  "artifacts": [
+    "spec.json",
+    "repository_references.json",
+    "prior.json",
+    "design.json",
+    "workflow_receipts.json",
+    "npu/kernel.asc",
+    "npu/main.asc",
+    "npu/CMakeLists.txt",
+    "npu/run_npu.py",
+    "npu/README.md",
+    "npu/spec.json",
+    "reference.py",
+    "compile_status.json",
+    "precision.json",
+    "benchmark.json",
+    "REPORT.md",
+    "experience.json"
+  ],
+  "prior": [
+    {
+      "key": "Add-cpu-float32",
+      "operator": "Add",
+      "dtype": "float32",
+      "device": "cpu",
+      "shape": [
+        8,
+        1024
+      ],
+      "chunk": 0,
+      "task": "ks-3e1f5d9d1cfc",
+      "verified": true,
+      "source": "cpu_measured",
+      "at": "2026-11-26T12:16:21.583428+00:00",
+      "scope": "精确配置建议，其他形状与设备必须重新验证"
+    }
+  ],
+  "repository_matches": 2587,
+  "design": {
+    "tile_elements": 2048,
+    "buffer_num": 2,
+    "alignment_bytes": 32,
+    "ub_bytes": 49152,
+    "tail": "DataCopyPad + actual count",
+    "local_executor": "NumPy CPU",
+    "npu_status": "requires separate NPU build and verification",
+    "candidates": [
+      256,
+      0,
+      1024,
+      8192
+    ]
+  },
+  "workflow_receipts": [
+    {
+      "workflow_id": "ks-b4adaf1c7cfe-spec",
+      "state": "COMPLETED",
+      "nodes": [
+        "spec",
+        "prior",
+        "design"
+      ],
+      "output": {
+        "output": {
+          "stage": "design"
+        }
+      }
+    },
+    {
+      "workflow_id": "ks-b4adaf1c7cfe-implement",
+      "state": "COMPLETED",
+      "nodes": [
+        "implement",
+        "verify",
+        "optimize",
+        "deliver"
+      ],
+      "output": {
+        "output": {
+          "stage": "deliver"
+        }
+      }
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "cases": [
+      {
+        "elements": 1,
+        "passed": true,
+        "max_abs_error": 0.0,
+        "violations": 0
+      },
+      {
+        "elements": 7,
+        "passed": true,
+        "max_abs_error": 1.1920928955078125e-07,
+        "violations": 0
+      },
+      {
+        "elements": 8,
+        "passed": true,
+        "max_abs_error": 2.384185791015625e-07,
+        "violations": 0
+      },
+      {
+        "elements": 15,
+        "passed": true,
+        "max_abs_error": 4.76837158203125e-07,
+        "violations": 0
+      },
+      {
+        "elements": 16,
+        "passed": true,
+        "max_abs_error": 2.086162567138672e-07,
+        "violations": 0
+      },
+      {
+        "elements": 31,
+        "passed": true,
+        "max_abs_error": 4.76837158203125e-07,
+        "violations": 0
+      },
+      {
+        "elements": 32,
+        "passed": true,
+        "max_abs_error": 2.384185791015625e-07,
+        "violations": 0
+      },
+      {
+        "elements": 33,
+        "passed": true,
+        "max_abs_error": 2.384185791015625e-07,
+        "violations": 0
+      },
+      {
+        "elements": 127,
+        "passed": true,
+        "max_abs_error": 4.76837158203125e-07,
+        "violations": 0
+      },
+      {
+        "elements": 255,
+        "passed": true,
+        "max_abs_error": 4.76837158203125e-07,
+        "violations": 0
+      },
+      {
+        "elements": 256,
+        "passed": true,
+        "max_abs_error": 4.76837158203125e-07,
+        "violations": 0
+      },
+      {
+        "elements": 257,
+        "passed": true,
+        "max_abs_error": 4.76837158203125e-07,
+        "violations": 0
+      },
+      {
+        "elements": 1023,
+        "passed": true,
+        "max_abs_error": 4.76837158203125e-07,
+        "violations": 0
+      },
+      {
+        "elements": 1024,
+        "passed": true,
+        "max_abs_error": 4.76837158203125e-07,
+        "violations": 0
+      },
+      {
+        "elements": 1025,
+        "passed": true,
+        "max_abs_error": 4.76837158203125e-07,
+        "violations": 0
+      },
+      {
+        "elements": 8192,
+        "passed": true,
+        "max_abs_error": 4.76837158203125e-07,
+        "violations": 0
+      }
+    ],
+    "case_count": 16,
+    "max_abs_error": 4.76837158203125e-07,
+    "formula": "abs(actual-reference) <= atol + rtol * abs(reference)",
+    "source": "CPU NumPy FP32 candidate vs independent FP64 reference",
+    "injected_fault": false
+  },
+  "performance": {
+    "source": "cpu_measured",
+    "device": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "scope": "CPU NumPy 分块候选比较，不代表昇腾 NPU 加速比",
+    "warmup": 3,
+    "repeats": 9,
+    "baseline_us": 19.8,
+    "best_us": 1.9,
+    "speedup": 10.421052631578949,
+    "best_chunk": 0,
+    "candidates": [
+      {
+        "chunk": 256,
+        "label": "分块 256",
+        "passed": true,
+        "samples_us": [
+          23.2,
+          20.1,
+          20.0,
+          19.8,
+          19.8,
+          19.8,
+          19.7,
+          19.7,
+          19.8
+        ],
+        "median_us": 19.8,
+        "min_us": 19.7,
+        "max_us": 23.2,
+        "accepted": false
+      },
+      {
+        "chunk": 0,
+        "label": "整段向量化",
+        "passed": true,
+        "samples_us": [
+          2.1,
+          1.9,
+          1.9,
+          2.0,
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9
+        ],
+        "median_us": 1.9,
+        "min_us": 1.9,
+        "max_us": 2.1,
+        "accepted": true
+      },
+      {
+        "chunk": 1024,
+        "label": "分块 1024",
+        "passed": true,
+        "samples_us": [
+          7.5,
+          7.4,
+          8.0,
+          6.6,
+          6.6,
+          6.6,
+          6.5,
+          6.6,
+          6.6
+        ],
+        "median_us": 6.6,
+        "min_us": 6.5,
+        "max_us": 8.0,
+        "accepted": false
+      },
+      {
+        "chunk": 8192,
+        "label": "分块 8192",
+        "passed": true,
+        "samples_us": [
+          2.2,
+          2.3,
+          2.1,
+          1.9,
+          2.0,
+          2.0,
+          1.9,
+          1.9,
+          2.0
+        ],
+        "median_us": 2.0,
+        "min_us": 1.9,
+        "max_us": 2.3,
+        "accepted": false
+      }
+    ],
+    "prior_used": true
+  },
+  "finished_at": "2026-11-26T16:53:09.977796+00:00"
+}

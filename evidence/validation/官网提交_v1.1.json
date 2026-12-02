@@ -1,0 +1,11 @@
+{
+  "status": "blocked_by_site",
+  "submitted": false,
+  "observed_date": "2026-11-26",
+  "phase": "DEMO提交",
+  "message": "您尚未晋级下一阶段，请确认晋级后重试。",
+  "submission_count": 0,
+  "submission_limit": 10,
+  "user_confirmed": true,
+  "sha256": "0783d6ef7e89efc12bfd80f35b75685aeaadd349ed2c61a7fe8e043e9032c405"
+}

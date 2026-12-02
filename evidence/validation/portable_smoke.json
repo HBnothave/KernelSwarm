@@ -1,0 +1,16 @@
+{
+  "health": {
+    "name": "KernelSwarm",
+    "version": "1.0.0",
+    "engine": "builtin",
+    "runtime": null,
+    "engine_error": "No module named 'openjiuwen'",
+    "execution": "cpu_measured",
+    "npu": "not_connected",
+    "llm": "未配置；当前为领域规则与工具组件执行"
+  },
+  "status": "completed",
+  "precision": true,
+  "artifact_files": 17,
+  "manifest_verified": true
+}

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="KernelSwarm 算子工作台：创建算子任务，确认设计，查看数值验证、候选实测与可追溯工程产物。">
+<title>KernelSwarm 算子蜂群</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js">
+</script>
+<script defer src="/effects.js">
+</script>
+</head>
+<body>
+<aside class="sidebar">
+<a class="brand" href="/" aria-label="KernelSwarm 首页">
+<span class="mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 60" fill="none" aria-hidden="true" focusable="false">
+<g stroke="currentColor" stroke-width="2" stroke-linejoin="miter">
+<path d="M31 5 48 15v20L31 45 14 35V15Z"/>
+<path d="m31 17 7 4v9l-7 4-7-4v-9Z"/>
+<path d="m48 29 12 7v14l-12 7-12-7v-8M14 28 4 22V10L14 4l11 6"/>
+</g>
+<path d="M6 51C25 49 50 30 69 9" stroke="currentColor" stroke-width="2.6"/>
+<path d="m60 11 11-5-4 12" fill="currentColor"/>
+</svg></span>
+<span>KernelSwarm<small>算子蜂群</small>
+</span>
+</a>
+<div class="workspace-label">工程工作空间</div>
+<nav aria-label="工作空间导航">
+<button type="button" data-page="workbench" class="nav active" aria-current="page">
+<span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" /> <rect x="14" y="2" width="8" height="8" rx="1" /> </svg></span>
+<span class="nav-label">算子工作台</span>
+</button>
+<button type="button" data-page="evidence" class="nav">
+<span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 16v5" /> <path d="M16 14.639V21" /> <path d="M20 10.656V21" /> <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" /> <path d="M4 18.463V21" /> <path d="M8 14.656V21" /> </svg></span>
+<span class="nav-label">NPU 实测证据</span>
+</button>
+<button type="button" data-page="repositories" class="nav">
+<span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v4.1" /> <path d="m21 21-1.9-1.9" /> <circle cx="17" cy="17" r="3" /> </svg></span>
+<span class="nav-label">CANN 仓库检索</span>
+</button>
+<button type="button" data-page="knowledge" class="nav">
+<span class="nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span>
+<span class="nav-label">技能与经验</span>
+</button>
+</nav>
+<div class="sidebar-bottom"> 天空属于哈夫卡队<small>openJiuwen 智能体创新大赛</small>
+<small>DEMO 2026.11</small>
+</div>
+</aside>
+<div class="shell">
+<header>
+<div>
+<span id="breadcrumb">工程工作空间 / 算子工作台</span>
+</div>
+<div class="header-right">
+<span id="runtime">正在连接编排引擎</span>
+<button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="true" title="切换装饰动效">动效 · 开</button>
+</div>
+</header>
+<main>
+<noscript>
+<p class="notice">请启用 JavaScript，以创建任务、查看执行结果和切换页面。</p>
+</noscript>
+<section id="workbench" class="page">
+<div class="page-heading hero">
+<div>
+<h1>算子工作台</h1>
+<p class="muted">描述需求，确认设计，查看验证与实测结果。</p>
+</div>
+<div class="capability-note">
+<span>openJiuwen 工作流</span>
+<span>910B / A3 实测留档</span>
+<span>固定 commit 引用</span>
+</div>
+</div>
+<div class="notice">
+<strong>本地 CPU 实测</strong>
+<span>当前任务使用 NumPy 真实计算。昇腾结果请查看独立的 NPU 实测证据。</span>
+</div>
+<div class="bench-grid">
+<div class="main-column">
+<section class="panel task-input">
+<div class="section-title">
+<h2>创建算子任务</h2>
+<span class="quiet">Add / ReLU / GELU</span>
+</div>
+<label for="goal" class="field-label">算子需求</label>
+<textarea id="goal" rows="3" name="goal" aria-describedby="goal-help input-error" placeholder="例如：实现一个 Add 算子，输入 [8,1024] fp32">实现一个 Add 算子，输入 [8,1024] fp32</textarea>
+<p id="goal-help" class="field-help">等形状 FP32 输入，最多 4,194,304 个元素。</p>
+<div class="examples">
+<span>快速开始</span>
+<button type="button" data-example="Add">Add 逐元素相加</button>
+<button type="button" data-example="ReLU">ReLU 激活</button>
+<button type="button" data-example="GELU">GELU 近似激活</button>
+</div>
+<div class="input-footer">
+<label class="budget">搜索预算 <select id="budget" aria-label="搜索预算">
+<option value="4">4 个候选</option>
+<option value="3">3 个候选</option>
+<option value="2">2 个候选</option>
+<option value="1">1 个基线</option>
+</select>
+</label>
+<label class="fault">
+<input type="checkbox" id="fault"> 注入尾块错误，验证门禁</label>
+<button type="button" id="create" class="primary">启动蜂群</button>
+</div>
+<div id="input-error" role="alert" class="error hidden">
+</div>
+</section>
+<section class="panel workflow">
+<div class="section-title">
+<h2>蜂群执行链路</h2>
+<span id="task-status" class="status">等待任务</span>
+</div>
+<div id="stages" class="stages">
+</div>
+<p class="code-note">实时链路每阶段至少展示 1 秒，实测耗时以结果为准。</p>
+<div id="task-error" class="error hidden" role="alert">
+</div>
+<div id="approval" class="approval hidden">
+<div>
+<strong>设计已就绪，请确认执行</strong>
+<p id="approval-detail">
+</p>
+</div>
+<div>
+<button type="button" id="reject" class="secondary">拒绝</button>
+<button type="button" id="approve" class="primary">确认并执行</button>
+</div>
+</div>
+<div id="task-actions" class="task-actions hidden">
+<span id="task-id">
+</span>
+<button type="button" id="resume" class="secondary hidden">从检查点恢复</button>
+<button type="button" id="cancel" class="text-button">取消任务</button>
+<a id="download" class="primary hidden">下载工程与证据</a>
+</div>
+<div id="metrics" class="metrics hidden">
+</div>
+</section>
+<section class="panel trace">
+<div class="section-title">
+<h2>协作轨迹</h2>
+<span class="quiet">结构化事件与持久化存储</span>
+</div>
+<div id="events" class="events">
+<div class="empty">
+<span class="empty-symbol" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /> </svg></span>
+<p>蜂群就绪，等待你的第一个任务</p>
+<small>所有执行记录、决策和产物都会留在这里</small>
+</div>
+</div>
+</section>
+</div>
+<aside class="right-column">
+<section class="panel inspector">
+<div class="section-title">
+<h2>任务概览</h2>
+<span class="quiet">规格与验收</span>
+</div>
+<div id="context" class="context">
+<p class="muted">开始任务后查看规格与验收条件</p>
+<dl>
+<dt>可执行算子</dt>
+<dd>Add / ReLU / GELU</dd>
+<dt>数据类型</dt>
+<dd>FP32</dd>
+<dt>正确性判定</dt>
+<dd>绝对误差 + 相对误差</dd>
+<dt>GELU 语义</dt>
+<dd>tanh 近似</dd>
+</dl>
+</div>
+</section>
+<section class="panel">
+<div class="section-title">
+<h2>工程产物</h2>
+<span id="artifact-count" class="quiet">0 项</span>
+</div>
+<div id="artifacts" class="artifact-list">
+<p class="muted">规格、内核、精度结果和采样数据将在执行中生成</p>
+</div>
+</section>
+<section class="panel">
+<div class="section-title">
+<h2>最近任务</h2>
+<button type="button" id="refresh-history" class="text-button">刷新</button>
+</div>
+<div id="history" class="history">
+</div>
+</section>
+</aside>
+</div>
+</section>
+<section id="evidence" class="page hidden">
+<div class="page-heading">
+<div>
+<h1>实机证据，每一个结果都能追溯</h1>
+<p class="muted">独立的上板运行记录，保留编译日志、原始采样、边界回归和源文件摘要。</p>
+</div>
+<span class="version">已采集记录</span>
+</div>
+<div class="notice">
+<strong>独立上板记录</strong>
+<span>此页展示已采集的 NPU 实测记录；本地创建任务不会触发远程上板。</span>
+</div>
+<section class="panel">
+<div class="section-title">
+<h2>证据导入与条件核对</h2>
+<label class="secondary">导入实测 JSON<input id="evidence-upload" class="file-input" aria-label="导入实测 JSON" type="file" accept=".json,application/json">
+</label>
+</div>
+<p class="code-note">校验编译返回码、边界回归、原始采样、中位数、加速比与源码摘要。导入成功代表记录内部一致，不构成硬件可信认证。</p>
+<p class="code-note">910C / A3 已采集 Add 与 ReLU 结果，各通过 30 组边界回归。跨设备比较需相同源码、输入、候选、计时方法及软件栈；旧版记录需重新采集 v2。</p>
+<div class="repo-search">
+<label class="field-label">左侧证据<select id="compare-left" aria-label="左侧证据">
+</select>
+</label>
+<label class="field-label">右侧证据<select id="compare-right" aria-label="右侧证据">
+</select>
+</label>
+<button type="button" class="secondary" id="compare-evidence">核对比较条件</button>
+</div>
+<div id="comparison-result">
+</div>
+</section>
+<div class="repo-search">
+<label for="device-filter">筛选实测设备</label>
+<select id="device-filter">
+<option value="">全部设备</option>
+<option value="910B">910B</option>
+<option value="910C">910C / A3</option>
+</select>
+</div>
+<div id="npu-content">
+</div>
+</section>
+<section id="repositories" class="page hidden">
+<div class="page-heading">
+<div>
+<h1>从真实仓库查找依据</h1>
+<p class="muted">固定 commit 的代码路径快照，覆盖 GitCode、Gitee 与 GitHub。任务先验阶段自动检索并保留引用。</p>
+</div>
+<span class="version">离线可检索</span>
+</div>
+<div class="notice">
+<strong>版本可追溯</strong>
+<span>仅检索路径；不代表已理解全文、适配当前 CANN 或验证目标设备。第三方代码不会自动执行。</span>
+</div>
+<section class="panel">
+<div class="repo-search">
+<label class="sr-only" for="repo-query">算子或路径关键词</label>
+<input id="repo-query" placeholder="Add、ReLU、GELU、tiling、profiling…" value="Add">
+<select id="repo-platform" aria-label="仓库平台">
+<option value="">全部平台</option>
+<option>GitCode</option>
+<option>Gitee</option>
+<option>GitHub</option>
+</select>
+<button type="button" id="repo-search" class="primary">检索路径</button>
+</div>
+<p id="repo-search-status" class="code-note" role="status">
+</p>
+<div id="repo-results">
+</div>
+</section>
+<h2 class="block-heading">已关联仓库与版本</h2>
+<div id="repo-catalog" class="repo-grid">
+</div>
+</section>
+<section id="knowledge" class="page hidden">
+<div class="page-heading">
+<div>
+<h1>经验从执行中积累，在复用时重验</h1>
+<p class="muted">领域角色调用确定性工具组件。当前不依赖外部大模型；技能与角色可扩展。</p>
+</div>
+</div>
+<h2 class="block-heading">已实现的技能组件</h2>
+<div id="skills" class="skill-grid">
+</div>
+<h2 class="block-heading">通过验证的经验</h2>
+<div class="panel" id="experience">
+</div>
+</section>
+</main>
+<footer>
+<span>KernelSwarm 算子蜂群</span>
+<span>规格 / 设计 / 验证 / 实测 / 交付</span>
+<span>天空属于哈夫卡队</span>
+<span>DEMO v1.2</span>
+</footer>
+</div>
+<dialog id="file-dialog">
+<div class="section-title">
+<h2 id="file-title">
+</h2>
+<button type="button" id="close-file" class="secondary">关闭</button>
+</div>
+<pre id="file-content">
+</pre>
+</dialog>
+<div id="toast" role="status" class="toast hidden">
+</div>
+</body>
+</html>
