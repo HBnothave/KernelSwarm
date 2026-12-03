@@ -22,7 +22,7 @@ from kernelswarm.agent_loop import config_status
 WEB = Path(__file__).parent / "web"
 
 
-def make_server(store, port=8765, evidence_dir="evidence/npu"):
+def make_server(store, port=8765, evidence_dir="evidence/npu", host="127.0.0.1"):
     class Handler(BaseHTTPRequestHandler):
         server_version = "KernelSwarm/1.2"
 
@@ -101,11 +101,11 @@ def make_server(store, port=8765, evidence_dir="evidence/npu"):
         def do_POST(self):
             # Browser-origin writes require the same local origin and an explicit header.
             host = self.headers.get("Host", "")
-            if host not in (f"localhost:{self.server.server_port}", f"127.0.0.1:{self.server.server_port}"):
+            if host.rsplit(":", 1)[0] not in ("localhost", "127.0.0.1"):
                 self.send({"error": "非法 Host"}, 403)
                 return
             origin = self.headers.get("Origin")
-            if (origin and origin not in (f"http://localhost:{self.server.server_port}", f"http://127.0.0.1:{self.server.server_port}")) or self.headers.get("X-KernelSwarm") != "1":
+            if (origin and urlparse(origin).hostname not in ("localhost", "127.0.0.1")) or self.headers.get("X-KernelSwarm") != "1":
                 self.send({"error": "请求来源不合法"}, 403)
                 return
             try:
@@ -128,19 +128,20 @@ def make_server(store, port=8765, evidence_dir="evidence/npu"):
                 self.send({"error": "任务不存在"}, 404)
             except (ValueError, TypeError, KeyError) as exc:
                 self.send({"error": str(exc)}, 400)
-    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    return ThreadingHTTPServer((host, port), Handler)
 
 
 def main():
     parser = argparse.ArgumentParser(description="KernelSwarm local demo")
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--workspace", default="workspace/kernelswarm")
     parser.add_argument("--evidence", default="evidence/npu")
     parser.add_argument("--open", action="store_true")
     args = parser.parse_args()
     store = TaskStore(args.workspace)
-    server = make_server(store, args.port, args.evidence)
-    print(f"KernelSwarm http://127.0.0.1:{server.server_port}  engine={store.engine}", flush=True)
+    server = make_server(store, args.port, args.evidence, args.host)
+    print(f"KernelSwarm http://{args.host}:{server.server_port}  engine={store.engine}", flush=True)
     if args.open:
         webbrowser.open(f"http://127.0.0.1:{server.server_port}")
     try:

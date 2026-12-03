@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-03",
+  "host": "4090 / Ubuntu 24.04.5 LTS / x86_64",
+  "docker_version": "29.10.1",
+  "storage_driver": "overlayfs",
+  "data_root": "/home/PZhang/hb/docker-engine/data",
+  "image": "kernelswarm:test",
+  "image_id": "3c71bc3c25eb",
+  "image_size_bytes": 399507456,
+  "build": {
+    "command": "docker build --build-arg PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple -t kernelswarm:test .",
+    "result": "success"
+  },
+  "run": {
+    "command": "docker run -d --name kernelswarm-test -p 18765:8765 -v /home/PZhang/hb/KernelSwarm/workspace:/app/workspace kernelswarm:test",
+    "health": "ok",
+    "engine": "builtin"
+  },
+  "task": {
+    "id": "ks-faa4478ebc0b",
+    "status": "completed",
+    "artifacts": 16,
+    "download_bytes": 15907
+  },
+  "fix_during_validation": "server.py only bound 127.0.0.1 and validated a fixed local port; added --host and local-host/origin validation independent of the published port."
+}

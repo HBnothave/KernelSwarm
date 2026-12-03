@@ -3,7 +3,8 @@ FROM python:3.12-slim
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+ARG PIP_INDEX_URL=https://pypi.org/simple
+RUN pip install --no-cache-dir -i ${PIP_INDEX_URL} -r requirements.txt
 
 COPY src ./src
 COPY tools ./tools
@@ -16,4 +17,4 @@ ENV PYTHONPATH=/app/src \
 
 EXPOSE 8765
 
-CMD ["python", "-m", "kernelswarm", "--port", "8765", "--workspace", "/app/workspace", "--evidence", "/app/evidence/npu"]
+CMD ["python", "-m", "kernelswarm", "--host", "0.0.0.0", "--port", "8765", "--workspace", "/app/workspace", "--evidence", "/app/evidence/npu"]

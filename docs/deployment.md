@@ -89,10 +89,14 @@ python -m kernelswarm --port 8765 --workspace workspace/kernelswarm
 
 ```bash
 docker build -t kernelswarm .
-docker run --rm -p 8765:8765 -v "$PWD/workspace:/app/workspace" kernelswarm
+docker run --rm -p 18765:8765 -v "$PWD/workspace:/app/workspace" kernelswarm
 ```
 
-容器内同样只监听 `0.0.0.0:8765` 供端口映射；请勿在未加鉴权的情况下直接暴露公网。
+国内网络可加 PyPI 镜像：`docker build --build-arg PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple -t kernelswarm .`
+
+容器内绑定 `0.0.0.0:8765` 供端口映射；请勿在未加鉴权的情况下直接暴露公网。
+
+2026-12-03 在 Ubuntu 24.04 / Docker 29.10.1 实测：镜像约 381MB，容器健康接口正常，Add [257] 任务完成并产出 16 个产物，工程下载 15,907 字节。记录见仓库 `evidence/validation/docker-v1.3.json`。
 
 ## 5. 核心功能使用说明
 
@@ -134,6 +138,7 @@ docker run --rm -p 8765:8765 -v "$PWD/workspace:/app/workspace" kernelswarm
 - 建议评审在本地独占端口运行；核心功能可持续运行 30 分钟以上，支持多位评委轮流创建任务。
 - 前端每阶段至少展示 1 秒，仅影响展示，不修改真实执行时间。
 - 2026-12-03 完成 30 分钟连续任务循环：31 轮创建、审批、完成，0 失败，总耗时 1800 秒；日志见仓库 `evidence/validation/soak-v1.3.log`。
+- Docker 29.10.1 构建与运行已实测通过，镜像约 381MB；记录见 `evidence/validation/docker-v1.3.json`。
 
 ## 8. 常见问题
 
