@@ -25,12 +25,25 @@ NPU 复现额外要求：Linux aarch64、910B4 或 A3、CANN 9.2.1 / 9.3.0、CMa
 | `KERNELSWARM_PORT` | `8765` | 服务端口 |
 | `KERNELSWARM_WORKSPACE` | `workspace/kernelswarm` | 任务目录 |
 | `KERNELSWARM_EVIDENCE` | `evidence/npu` | NPU 证据目录 |
+| `KERNELSWARM_ALLOWED_HOSTS` | 空 | 公网部署时填域名或公网 IP（逗号分隔）；留空则只有本机能提交写操作 |
 | `KERNELSWARM_PROVIDER` | 空 | 可选模型实验，默认不使用 |
 | `KERNELSWARM_MODEL` | 空 | 可选模型名 |
 | `KERNELSWARM_API_BASE` | 空 | 可选模型服务地址 |
 | `KERNELSWARM_API_KEY` | 空 | 仅在本地环境设置，不写入仓库 |
 
 默认工作流不需要任何模型或 API Key。
+
+### 3.1 公网部署（可选）
+
+默认所有写操作只接受 `localhost` / `127.0.0.1` 的 Host。要在公网域名或公网 IP 下正常创建任务，必须显式放行：
+
+```bash
+KERNELSWARM_ALLOWED_HOSTS="demo.example.com,203.0.113.10" \
+KERNELSWARM_HOST=127.0.0.1 \
+python -m kernelswarm --port 8765
+```
+
+服务仍只监听 `127.0.0.1`，由反向代理（nginx 等）转发对外请求；写操作继续要求 `X-KernelSwarm: 1` 请求头与同源 Origin。不要在未加鉴权的情况下把端口直接暴露到公网。
 
 ## 4. 部署及启动步骤
 

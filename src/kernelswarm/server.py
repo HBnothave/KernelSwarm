@@ -22,6 +22,27 @@ from kernelswarm.agent_loop import config_status
 WEB = Path(__file__).parent / "web"
 
 
+def allowed_hosts() -> set[str]:
+    """Loopback is always allowed; extra hosts come from KERNELSWARM_ALLOWED_HOSTS.
+
+    Comma-separated hostnames for a public deployment, e.g.
+    KERNELSWARM_ALLOWED_HOSTS="demo.example.com,203.0.113.10". Defaults to
+    loopback only so an accidentally exposed instance stays read-only.
+    """
+    extra = {
+        h.strip().lower()
+        for h in os.environ.get("KERNELSWARM_ALLOWED_HOSTS", "").split(",")
+        if h.strip()
+    }
+    return {"localhost", "127.0.0.1"} | extra
+
+
+def host_allowed(value: str) -> bool:
+    if not value:
+        return False
+    return value.rsplit(":", 1)[0].strip("[]").lower() in allowed_hosts()
+
+
 def make_server(store, port=8765, evidence_dir="evidence/npu", host="127.0.0.1"):
     class Handler(BaseHTTPRequestHandler):
         server_version = "KernelSwarm/1.2"
@@ -101,11 +122,11 @@ def make_server(store, port=8765, evidence_dir="evidence/npu", host="127.0.0.1")
         def do_POST(self):
             # Browser-origin writes require the same local origin and an explicit header.
             host = self.headers.get("Host", "")
-            if host.rsplit(":", 1)[0] not in ("localhost", "127.0.0.1"):
+            if not host_allowed(host):
                 self.send({"error": "非法 Host"}, 403)
                 return
             origin = self.headers.get("Origin")
-            if (origin and urlparse(origin).hostname not in ("localhost", "127.0.0.1")) or self.headers.get("X-KernelSwarm") != "1":
+            if (origin and not host_allowed(urlparse(origin).hostname or "")) or self.headers.get("X-KernelSwarm") != "1":
                 self.send({"error": "请求来源不合法"}, 403)
                 return
             try:
