@@ -88,15 +88,16 @@ KernelSwarm 面向已有昇腾算子开发任务的小团队，目标是把“�
 ## 7. 项目结构
 
 ```text
-openJiuwen/
+KernelSwarm/
 ├── src/kernelswarm/          # 产品代码：core、server、evidence、repositories、agent_loop、oj_runtime
 │   ├── web/                  # 前端静态资源与 Lucide 图标
 │   └── data/                 # 仓库索引与内置数据
 ├── tools/                    # 启动、截图、打包、材料与视频构建脚本
 ├── tests/                    # 产品测试与前端时序测试
+├── ecosystem/                # 精度门禁 Skill（可独立复用）
 ├── evidence/                 # NPU 原始证据与复现源文件（只读）
-├── config/                   # 可选模型配置示例
-└── deliverables/             # 答辩材料与提交包
+├── docs/                     # 架构、技术方案、部署说明、生态说明
+└── config/                   # 可选模型配置示例
 ```
 
 ## 8. openJiuwen 框架的使用位置

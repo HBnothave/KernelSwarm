@@ -1,2 +1,2 @@
--r requirements-demo.txt
+-r requirements.txt
 openjiuwen==0.1.21

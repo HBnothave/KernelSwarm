@@ -2,6 +2,16 @@
 
 ## 一、生态使用情况
 
+### 1.0 生态调研范围
+
+开发前对 openJiuwen 社区能力做了梳理，明确区分“已接入”与“已评估未接入”，避免把未使用的能力写成已使用：
+
+| 社区能力 | 仓库 | 评估结论 |
+|---|---|---|
+| agent-core（Workflow / WorkflowComponent / Start / End） | `github.com/openJiuwen-ai/agent-core` | **已接入核心链路**，见 1.1 |
+| jiuwenswarm（多 Agent 蜂群编排） | `github.com/openJiuwen-ai/jiuwenswarm` | 已调研。本项目七角色是确定性阶段，现阶段用 agent-core Workflow 表达更贴合；jiuwenswarm 的角色调度列为后续演进方向 |
+| Agentic Hub（资产市场） | `agentichub.openjiuwen.com` | 已调研发布规范（Skill 需根目录 `SKILL.md`，包名小写连字符），资产已按该规范组织，见第二节 |
+
 ### 1.1 使用的 openJiuwen 框架能力
 
 本作品实际使用 openJiuwen 0.1.21 的公开 Workflow 能力，而不是只在文档中提及：
@@ -83,17 +93,16 @@ result = await workflow.invoke({"task_id": task_id}, create_workflow_session())
 - 复用价值：与具体项目解耦，不依赖 openJiuwen SDK 或昇腾硬件；任何 NumPy 候选都可使用。
 - 源码位置：https://github.com/HBnothave/KernelSwarm/tree/main/ecosystem/ascend-op-gate
 - 测试：4 项 pytest 通过（正确候选通过、尾块错误失败、GELU tanh 近似、拒绝不支持算子）。
-- 发布状态：已具备可运行源码、说明、示例与测试；Agentic Hub 发布链接在完成后补充。
+- 发布状态：源码、说明、示例与 4 项测试已随仓库公开；包结构已按 Agentic Hub 规范组织（根目录 `SKILL.md`，`name` 与目录名一致）。**尚未在 Agentic Hub 上架**，此处不填写不存在的链接。
 
 ### 2.2 issue / PR
 
 | 类型 | 仓库 | 内容 | 链接 | 状态 |
 |---|---|---|---|---|
-| feature issue | openJiuwen agent-core | 工作流节点级回执、耗时与状态元数据 | https://github.com/openJiuwen-ai/agent-core/issues/3237 | 已提交 |
-| bug-fix PR | openJiuwen agent-core | 复现、修复与回归测试 | 提交后补充 | 进行中 |
+| feature issue | openJiuwen agent-core | 工作流节点级回执、耗时与状态元数据 | https://github.com/openJiuwen-ai/agent-core/issues/3237 | 已提交（open） |
+| bug-fix PR | openJiuwen agent-core | 复现、修复与回归测试 | 尚未提交 | 待提交 |
 
-
-说明：feature issue 已提交；bug-fix PR 在评审期继续推进。未完成的条目不会写成“已合并”。
+说明：feature issue #3237 已提交，GitCode 侧镜像为 `gitcode.com/openJiuwen/agent-core/issues/2474`。bug-fix PR 尚未提交，此处如实标注为“待提交”，不写成“进行中”或“已合并”。
 
 ### 2.3 使用说明与调用示例
 

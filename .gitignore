@@ -14,3 +14,6 @@ __pycache__/
 *.pyc
 node_modules/
 .DS_Store
+build/
+*.egg-info/
+dist/

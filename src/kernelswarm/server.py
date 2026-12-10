@@ -131,12 +131,17 @@ def make_server(store, port=8765, evidence_dir="evidence/npu", host="127.0.0.1")
     return ThreadingHTTPServer((host, port), Handler)
 
 
+def _env(name: str, fallback: str) -> str:
+    value = os.environ.get(name)
+    return value if value else fallback
+
+
 def main():
     parser = argparse.ArgumentParser(description="KernelSwarm local demo")
-    parser.add_argument("--port", type=int, default=8765)
-    parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--workspace", default="workspace/kernelswarm")
-    parser.add_argument("--evidence", default="evidence/npu")
+    parser.add_argument("--port", type=int, default=int(_env("KERNELSWARM_PORT", "8765")))
+    parser.add_argument("--host", default=_env("KERNELSWARM_HOST", "127.0.0.1"))
+    parser.add_argument("--workspace", default=_env("KERNELSWARM_WORKSPACE", "workspace/kernelswarm"))
+    parser.add_argument("--evidence", default=_env("KERNELSWARM_EVIDENCE", "evidence/npu"))
     parser.add_argument("--open", action="store_true")
     args = parser.parse_args()
     store = TaskStore(args.workspace)

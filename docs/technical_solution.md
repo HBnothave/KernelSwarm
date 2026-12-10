@@ -12,7 +12,7 @@ KernelSwarm 把昇腾算子开发中重复出现的“需求理解、设计确�
 |---|---|---|
 | 规格解析 | `src/kernelswarm/core.py::parse_spec` | 单算子、1–6 维正整数形状、元素数 ≤ 4,194,304、FP32、atol/rtol 范围校验；拒绝广播、融合、矩阵乘等不支持形式 |
 | 参考计算 | `core.py::reference` | 输入转 FP64 后计算，避免用 FP32 结果自证 |
-| 精度门禁 | `core.py::validate_candidate` | 逐元素 `abs(actual-reference) ≤ atol + rtol × abs(reference)`，并要求输出有限 |
+| 精度门禁 | `core.py::validate` | 逐元素 `abs(actual-reference) ≤ atol + rtol × abs(reference)`，并要求输出有限 |
 | CPU 候选 | chunk=256 / 1024 / 8192 / 整段 | 先过精度，再预热 3 次、采样 9 次，保留全部微秒数据，以中位数选择 |
 | 任务状态 | `TaskStore` | JSON 原子快照、线程锁、单执行线程、任务目录隔离 |
 | 工程生成 | `write_manifest` / 产物导出 | 逐文件 SHA-256 与字节数；清单不含自身哈希 |
@@ -86,7 +86,7 @@ from openjiuwen.core.workflow import (
 - 任务恢复跳过已完成阶段，文件生成幂等覆盖。
 - 取消、失败、精度不通过均保留诊断，不伪装成功。
 - NPU 证据导入校验内部一致性；不把“记录一致”说成“硬件可信认证”。
-- 公开仓库 96 项 Python 测试、8 项前端时序、4 项 Skill 测试通过；完整工作区另含 5 项内部材料合规测试，共 103 项。
+- 仓库内 57 项 Python 测试（`pytest`）、8 项前端时序测试（`node --test`）、4 项 Skill 测试，共 69 项全部通过。
 - 30 分钟长稳循环：31 轮任务全部完成，0 失败，总耗时 1800 秒（2026-12-03）。
 
 ## 9. 当前实现范围、已知限制及后续规划
@@ -112,6 +112,6 @@ from openjiuwen.core.workflow import (
 ### 9.3 后续规划
 
 - 远程执行连接器、完整精度数据上传、NPU CI、mssanitizer。
-- 可配置 LLM 与受控工具调用；评估 WorkSwarm 角色调度。
-- 将通用能力封装为 Skill / Plugin，贡献到 openJiuwen Agentic Hub。
+- 可配置 LLM 与受控工具调用；评估 jiuwenswarm 的角色调度能力。
+- 精度门禁 Skill 已完成封装与自测，下一步发布到 openJiuwen Agentic Hub 并补充更多资产类型（Plugin / SwarmSkill）。
 - 以真实用户任务验证跨设备、多模型、自动知识入库与 PR 协作。

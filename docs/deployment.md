@@ -37,8 +37,8 @@ NPU 复现额外要求：Linux aarch64、910B4 或 A3、CANN 9.2.1 / 9.3.0、CMa
 ### 4.1 获取源码
 
 ```bash
-git clone <个人仓库地址，见提交包 README.md>
-cd openJiuwen
+git clone https://github.com/HBnothave/KernelSwarm.git
+cd KernelSwarm
 ```
 
 ### 4.2 安装 Python（源码版）
@@ -71,11 +71,16 @@ $env:KERNELSWARM_WORKSPACE="workspace/kernelswarm"
 python tools/launch_demo.py
 ```
 
-或直接：
+或直接调用模块（源码目录不在 `sys.path` 中，需要显式指定）：
 
 ```bash
-python -m kernelswarm --port 8765 --workspace workspace/kernelswarm
+# Linux / macOS
+PYTHONPATH=src python -m kernelswarm --port 8765 --workspace workspace/kernelswarm
+# Windows PowerShell
+$env:PYTHONPATH="src"; python -m kernelswarm --port 8765 --workspace workspace/kernelswarm
 ```
+
+也可以先执行 `pip install -e .` 安装为可编辑包，之后直接 `python -m kernelswarm` 或 `kernelswarm` 命令即可。
 
 启动后终端输出 `KernelSwarm http://127.0.0.1:8765 engine=...`。
 

@@ -27,7 +27,7 @@ def main():
     probe = subprocess.run([str(py), "-c", "import numpy"], capture_output=True)
     if probe.returncode:
         print("Installing NumPy for the local demo. First run needs network access...", flush=True)
-        subprocess.run([str(py), "-m", "pip", "install", "-r", "requirements-demo.txt"], check=True)
+        subprocess.run([str(py), "-m", "pip", "install", "-r", "requirements.txt"], check=True)
     if args.sdk:
         print("Installing the complete openJiuwen SDK. This can take several minutes...", flush=True)
         subprocess.run([str(py), "-m", "pip", "install", "-r", "requirements-sdk.txt"], check=True)
