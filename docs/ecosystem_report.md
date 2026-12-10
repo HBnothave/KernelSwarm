@@ -93,7 +93,7 @@ result = await workflow.invoke({"task_id": task_id}, create_workflow_session())
 - 复用价值：与具体项目解耦，不依赖 openJiuwen SDK 或昇腾硬件；任何 NumPy 候选都可使用。
 - 源码位置：https://github.com/HBnothave/KernelSwarm/tree/main/ecosystem/ascend-op-gate
 - 测试：4 项 pytest 通过（正确候选通过、尾块错误失败、GELU tanh 近似、拒绝不支持算子）。
-- 发布状态：源码、说明、示例与 4 项测试已随仓库公开；包结构已按 Agentic Hub 规范组织（根目录 `SKILL.md`，`name` 与目录名一致）。**尚未在 Agentic Hub 上架**，此处不填写不存在的链接。
+- 发布状态：2026-12-10 已向 openJiuwen Agentic Hub 提交 Skill 上架申请（包名 `ascend-op-gate`，版本 1.0.0，公开），**审核中**；通过后在此处补充真实链接。源码、说明、示例与 4 项测试已随仓库公开。
 
 ### 2.2 issue / PR
 
