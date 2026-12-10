@@ -6,7 +6,7 @@ KernelSwarm 是一个本地运行的昇腾算子开发工作流 DEMO：输入 Ad
 
 ### 1.1 在线体验地址
 
-公开实例：<http://121.196.162.178/>
+公开实例：<http://kernelswarm.gediao.icu/>（IP 直连 <http://121.196.162.178/> 同样可用）
 
 由阿里云轻量应用服务器承载：Alibaba Cloud Linux 3、Python 3.11、systemd 常驻、nginx 反向代理到 `127.0.0.1:8765`。服务只监听回环地址，写操作要求同源 `Host` 在 `KERNELSWARM_ALLOWED_HOSTS` 白名单内，并携带 `X-KernelSwarm: 1` 请求头。评委可直接打开页面创建任务，无需本地环境。
 
