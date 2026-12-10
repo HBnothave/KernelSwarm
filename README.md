@@ -76,7 +76,7 @@ python -m pytest -q
 node --test tests/kernelswarm/stage_timeline.test.cjs
 ```
 
-仓库内 57 项 Python 测试、8 项前端时序测试、4 项 Skill 测试，共 69 项全部通过。
+仓库内 62 项 Python 测试、8 项前端时序测试、4 项 Skill 测试，共 74 项全部通过。
 
 ## 目录
 
