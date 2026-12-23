@@ -1,0 +1,9 @@
+{
+  "operator": "Add",
+  "shape": [
+    8,
+    1024
+  ],
+  "dtype": "float32",
+  "elements": 8192
+}

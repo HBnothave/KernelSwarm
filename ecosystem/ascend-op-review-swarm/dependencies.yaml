@@ -1,0 +1,8 @@
+skills: []
+tools:
+  - name: readFile
+    required: true
+    purpose: 读取 precision.json、benchmark.json
+  - name: writeFile
+    required: true
+    purpose: 写出 precision_review.json、perf_review.json、release_decision.json
