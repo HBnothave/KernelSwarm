@@ -1,0 +1,11 @@
+skills: []
+tools:
+  - name: readFile
+    required: true
+    purpose: 读取算子规格 JSON 与候选源码
+  - name: writeFile
+    required: true
+    purpose: 写出 spec.json、precision.json、benchmark.json 与 manifest.json
+  - name: runCommand
+    required: false
+    purpose: 可选：在本机 Python/NumPy 环境执行候选与基准
