@@ -144,8 +144,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
 
-def run(cmd, timeout=600):
-    r = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=timeout)
+def run(argv, timeout=600):
+    r = subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
     return r.returncode, r.stdout, r.stderr
 
 def main():
@@ -163,15 +163,19 @@ def main():
     x = np.random.default_rng(20261126).uniform(-5, 5, a.elements).astype(np.float32)
     y = np.random.default_rng(20261127).uniform(-5, 5, a.elements).astype(np.float32)
     x.tofile("x.bin"); y.tofile("y.bin")
-    cmd = f"cmake -S . -B build -DKS_RELU={'ON' if relu else 'OFF'} && cmake --build build -j"
-    rc, so, se = run(cmd, 900)
+    rc_cfg, so1, se1 = run(["cmake", "-S", ".", "-B", "build", f"-DKS_RELU={'ON' if relu else 'OFF'}"], 900)
+    if rc_cfg == 0:
+        rc, so2, se2 = run(["cmake", "--build", "build", "-j"], 900)
+        so, se = so1 + "\n" + so2, se1 + "\n" + se2
+    else:
+        rc, so, se = rc_cfg, so1, se1
     (out / "build.log").write_text(so + "\n" + se, encoding="utf-8")
     if rc != 0:
         (out / "summary.json").write_text(json.dumps({"ok": False, "stage": "build"}, indent=2), encoding="utf-8")
         print(json.dumps({"ok": False, "stage": "build"}))
         return 1
     binary = str(ROOT / "build" / "ks_kernel")
-    rc, so, se = run(f"{binary} {a.elements} {a.tile} {a.cores} {a.buffers} {a.repeats}", 300)
+    rc, so, se = run([binary, str(a.elements), str(a.tile), str(a.cores), str(a.buffers), str(a.repeats)], 300)
     (out / "run.log").write_text(so + "\n" + se, encoding="utf-8")
     if rc != 0:
         (out / "summary.json").write_text(json.dumps({"ok": False, "stage": "run", "stderr": se}, indent=2), encoding="utf-8")
@@ -203,7 +207,7 @@ class AscendCScaffolderTool(Tool):
                 name="ascendc_scaffolder",
                 description=(
                     "生成可编译的 Ascend C 直调工程骨架：kernel.asc（含 DataCopyPad 尾块与双缓冲队列）、"
-                    "main.asc（ACL 直调与事件计时）、CMakeLists.txt、run_npu.py（构建+精度校验+9 组采样）与 README。"
+                    "main.asc（ACL 直调与事件计时）、CMakeLists.txt、run_npu.py（构建+精度校验+可配样本数计时）与 README。"
                     "生成后须在装有 CANN 的昇腾机器上编译运行，本工具不在本地伪造 NPU 编译或计时结果。"
                 ),
                 input_params={
