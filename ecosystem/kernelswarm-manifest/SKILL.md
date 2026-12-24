@@ -37,3 +37,18 @@ python manifest.py verify ./deliverables
 - 清单本身（`manifest.json`）不录入自己
 - 相对路径统一用 `/`；按路径排序，输出稳定可 diff
 - 只做完整性校验，不做签名或可信时间戳
+
+## 使用示例
+
+```bash
+python manifest.py gen ./my_outputs
+python manifest.py verify ./my_outputs
+```
+
+未修改任何文件时 `verify` 实测输出（退出码 0）：
+
+```json
+{"ok": true, "modified": [], "missing": [], "extra": []}
+```
+
+若文件被改动或新增/删除，`verify` 会在 `modified` / `extra` / `missing` 中列出对应相对路径并以退出码 1 结束。

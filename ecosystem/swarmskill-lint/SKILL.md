@@ -44,3 +44,20 @@ python lint.py ../ascend-op-swarm
 
 - 只做结构检查，不检查内容质量或实际可运行性
 - 不联网、不调用 Hub 接口
+
+## 使用示例
+
+```bash
+python lint.py ../ascend-op-swarm
+```
+
+对仓库内置 7 角色蜂群实测输出（节选，退出码 0）：
+
+```json
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "roles": ["spec", "prior", "design", "implement", "verify", "optimize", "deliver"]
+}
+```

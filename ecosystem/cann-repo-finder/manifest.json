@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "package_type": "mcp",
+  "id": "cann-repo-finder",
+  "name": "CANN 算子仓库检索",
+  "description": "在固定 commit 的 CANN / Ascend 公开仓库离线索引中检索算子参考路径，按 kernel、tiling、头文件、构建和样例分类并返回 commit 固定永久链接，无需 API Key。",
+  "display_name": {
+    "zh": "CANN 算子仓库检索",
+    "en": "CANN Repo Finder"
+  },
+  "display_description": {
+    "zh": "在固定 commit 的 CANN / Ascend 公开仓库离线索引中检索参考路径：支持关键词排序检索、算子参考分类（kernel / tiling / 头文件 / CMake / 样例）、路径前缀定位与仓库维护状态查询，返回 commit 永久链接。纯本地检索，不执行第三方代码。",
+    "en": "Search commit-pinned CANN / Ascend repository path indexes offline: ranked keyword lookup, operator reference grouping (kernel/tiling/headers/CMake/samples), path prefix lookup and maintenance status, returning immutable commit permalinks."
+  },
+  "source": "local",
+  "integration": {
+    "type": "stdio-mcp",
+    "file": "mcp.json"
+  },
+  "icon": "icon.png",
+  "category": "开发编程",
+  "skills": [
+    {
+      "dir": "skills",
+      "mode": "all"
+    }
+  ],
+  "examples": {
+    "zh": [
+      "在 CANN 仓库里帮我找 Add 算子的 kernel 实现路径和 commit 永久链接",
+      "GELU 激活在 CANN 哪些仓库里有参考实现？请按 tiling、kernel、样例分类列出来",
+      "现在离线索引覆盖了哪些 CANN 仓库？各自对应的 commit 和是否停止维护？"
+    ],
+    "en": [
+      "Find CANN kernel paths for Add and give commit-pinned permalinks",
+      "Classify GELU reference implementations into kernel, tiling, headers and samples",
+      "Which CANN repositories are indexed and at what commits?"
+    ]
+  }
+}

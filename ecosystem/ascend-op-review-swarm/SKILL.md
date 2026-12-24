@@ -51,3 +51,16 @@ roles:
 | [bind.md](bind.md) | 资源限制、行为约束、失败处理 | 遇到限制或异常时 |
 | [roles/*.md](roles/) | 各角色身份、标准、边界与 Inline Persona | 分派每个队友前 |
 | [dependencies.yaml](dependencies.yaml) | 外部依赖声明 | 启动时 |
+
+## 使用示例
+
+1. 输入材料：把待评审产物整理为一个目录，包含 `precision.json`、`benchmark.json`（可选 `manifest.json`）。
+2. 在支持 Swarm Skill 的宿主中加载本目录（`kind: swarm-skill`），发出指令：
+   > 请用 ascend-op-review-swarm 评审当前目录下的 precision.json 与 benchmark.json，输出 accept / reject 与缺失证据清单。
+3. 输出结果（结构化 JSON，由 release-gate 汇总）：
+
+```json
+{"decision": "accept", "precision_passed": true, "perf_passed": true, "missing_evidence": [], "reviewed_files": ["precision.json", "benchmark.json"]}
+```
+
+若 `benchmark.json` 对精度未通过的候选计时，评审结论为 `reject` 并在 `missing_evidence` 中列出具体问题。

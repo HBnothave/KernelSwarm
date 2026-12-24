@@ -1,0 +1,82 @@
+{
+  "version": "1.0.0",
+  "package_type": "plugin",
+  "id": "kernelswarm-operator-toolkit",
+  "name": "算子开发与精度门禁工具包",
+  "description": "源自 KernelSwarm 算子蜂群的四件套工具：算子规格校验、混合容差精度门禁（含外部数组审核）、精度优先分块基准、Ascend C 直调工程生成。",
+  "display_name": {
+    "en": "KernelSwarm Operator Toolkit",
+    "zh": "算子开发与精度门禁工具包"
+  },
+  "display_description": {
+    "en": "Four tools distilled from KernelSwarm: operator spec contract validation, mixed-tolerance precision gate (including external NPU output arrays), precision-gated candidate benchmarking and Ascend C direct-invoke project scaffolding.",
+    "zh": "源自 KernelSwarm 的四件套：规格契约校验、混合容差精度门禁（支持审核外部/NPU 输出数组）、精度门禁优先的分块基准、Ascend C 直调工程生成。"
+  },
+  "category": "Engineering",
+  "source": "local",
+  "avatar": "avatars/avatar.png",
+  "default_init_input": {
+    "zh": "帮我实现一个 Add 算子，输入 [8,1024] fp32：先校验规格，再跑精度门禁和候选基准",
+    "en": "Validate spec, precision gate and candidate benchmark for an FP32 Add [8,1024]"
+  },
+  "tags": [
+    {"en": "Operator Development", "zh": "算子开发"},
+    {"en": "Precision Gate", "zh": "精度门禁"},
+    {"en": "Ascend C", "zh": "Ascend C"}
+  ],
+  "quick_inputs": [
+    {
+      "zh": "校验这条需求并给出 spec JSON：实现一个 GELU 算子，形状 [16,2048] fp32，atol=1e-4",
+      "en": "Validate and produce spec JSON for GELU [16,2048] fp32 with atol=1e-4"
+    },
+    {
+      "zh": "用精度门禁审核这组 NPU 实测输出数组与 golden 参考是否满足混合容差",
+      "en": "Audit external actual vs reference arrays with mixed tolerance"
+    },
+    {
+      "zh": "为 Add 算子生成一份 Ascend C 直调工程骨架（tile=1024，双缓冲），我要拷到 910B 机器上编译",
+      "en": "Generate an Ascend C Add project scaffold (tile=1024, double buffer)"
+    }
+  ],
+  "skills": [
+    {"dir": "./skills/operator-dev-workflow", "mode": "all"}
+  ],
+  "tools": [
+    {
+      "file": "tools/operator_spec.py",
+      "class": "OperatorSpecValidator",
+      "display_name": {"en": "Operator Spec Validator", "zh": "算子规格校验器"},
+      "display_description": {
+        "en": "Validate natural-language operator requests into a reproducible spec JSON and reject unsupported semantics.",
+        "zh": "将自然语言算子需求校验为可复算 spec JSON，拒绝广播、融合、矩阵乘与非 FP32 需求"
+      }
+    },
+    {
+      "file": "tools/precision_gate.py",
+      "class": "PrecisionGateTool",
+      "display_name": {"en": "Precision Gate", "zh": "精度门禁器"},
+      "display_description": {
+        "en": "Mixed-tolerance precision gate for built-in candidates or external numeric arrays.",
+        "zh": "混合容差精度门禁：内置算子 16 组边界自检，或直接审核外部/NPU 输出数值数组"
+      }
+    },
+    {
+      "file": "tools/candidate_bench.py",
+      "class": "CandidateBenchmarkTool",
+      "display_name": {"en": "Candidate Benchmark", "zh": "分块候选基准器"},
+      "display_description": {
+        "en": "Precision-first candidate benchmark with warmup, all samples retained and median comparison.",
+        "zh": "精度门禁优先的分块基准：warmup 3 次、保留 9 个样本、按中位数比较并声明测量边界"
+      }
+    },
+    {
+      "file": "tools/ascendc_scaffold.py",
+      "class": "AscendCScaffolderTool",
+      "display_name": {"en": "Ascend C Scaffolder", "zh": "Ascend C 工程生成器"},
+      "display_description": {
+        "en": "Generate self-contained Ascend C direct-invoke project files with DataCopyPad and benchmark runner.",
+        "zh": "生成含 DataCopyPad 尾块处理与计时脚本的 Ascend C 直调工程骨架"
+      }
+    }
+  ]
+}

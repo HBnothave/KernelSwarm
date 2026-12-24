@@ -46,3 +46,26 @@ python spec.py "实现一个 ReLU 算子，输入 257"
 
 - 只做规格校验，不做实现、不做数值计算
 - 不解释算子语义的细微差别（如 GELU 近似方式）；GELU 固定记 tanh 近似
+
+## 使用示例
+
+```bash
+python spec.py "实现一个 Add 算子，输入 [8,1024] fp32"
+```
+
+实测输出（退出码 0）：
+
+```json
+{
+  "operator": "Add",
+  "shape": [8, 1024],
+  "dtype": "float32",
+  "elements": 8192,
+  "atol": 1e-05,
+  "rtol": 1e-05,
+  "semantics": "elementwise, equal shape, no broadcasting",
+  "seed": 20261126
+}
+```
+
+拒绝示例：`python spec.py "写一个 fp16 matmul 融合算子"` → 返回 `{"ok": false, "error": "..."}` 并以退出码 2 结束。

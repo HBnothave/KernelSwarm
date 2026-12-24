@@ -42,3 +42,26 @@ python lookup.py ReLU --platform GitCode --limit 5
 - 对 `add` / `addmm`、`relu` / `gelu` 这类前缀混淆做精确 token 匹配
 - 停止维护的仓库（Gitee ascend/ascendc-api-adv）会被标注为历史参考
 - 不拉取、不执行仓库源码
+
+## 使用示例
+
+```bash
+python lookup.py Add --limit 1
+```
+
+实测返回首条结果（固定 commit 永久链接，无需联网）：
+
+```json
+{
+  "repo": "ops-math",
+  "path": "math/add/README.md",
+  "url": "https://gitcode.com/cann/ops-math/blob/ff60290a47990d2802388410769fda7e46754f66/math/add/README.md",
+  "commit": "ff60290a47990d2802388410769fda7e46754f66",
+  "blob_sha": "108fc5576d81d49a3612a9ee86a9c4f69cfa5c50",
+  "score": 46,
+  "matched": [
+    "add"
+  ],
+  "compatibility": "仅路径命中；需核对源码、CANN 配套版本和目标设备"
+}
+```
