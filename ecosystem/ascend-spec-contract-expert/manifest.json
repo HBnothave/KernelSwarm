@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "package_type": "agent_template",
+  "name": "ascend-spec-contract-expert",
+  "display_name": {
+    "zh": "算子接口契约与测试矩阵专家",
+    "en": "Operator Spec & Test Matrix Expert"
+  },
+  "description": "为常见向量算子制定接口契约、检查 dtype/广播约束并生成覆盖非对齐边界、极值和特殊值的测试形状矩阵的专家模板。",
+  "display_description": {
+    "zh": "为常见向量算子制定接口契约、检查 dtype/广播约束并生成覆盖非对齐边界、极值和特殊值的测试形状矩阵的专家模板。",
+    "en": "Operator Spec & Test Matrix Expert"
+  },
+  "persona": {
+    "dir": "persona"
+  },
+  "avatar": "avatars/avatar.png",
+  "category": "engineering",
+  "tags": [
+    {
+      "id": "ascend-c",
+      "zh": "昇腾算子",
+      "en": "Ascend C"
+    },
+    {
+      "id": "kernelswarm",
+      "zh": "KernelSwarm",
+      "en": "KernelSwarm"
+    }
+  ],
+  "quick_inputs": [
+    {
+      "zh": "请作为算子接口契约与测试矩阵专家帮我分析这个场景，并运行附带脚本给出量化依据",
+      "en": "Use Operator Spec & Test Matrix Expert to analyze a problem with script evidence"
+    }
+  ]
+}

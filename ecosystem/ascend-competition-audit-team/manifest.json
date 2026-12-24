@@ -1,0 +1,44 @@
+{
+  "name": "ascend-competition-audit-team",
+  "package_type": "agent_group",
+  "avatar": "avatars/avatar.png",
+  "version": "1.0.0",
+  "description": "面向 Ascend C 算子赛事/复赛提交的交付合规审查专家团：核对源码、设计文档、精度报告、NPU 计时证据与复现说明是否齐全一致，提前自查缺失项。",
+  "display_name": {
+    "zh": "算子竞赛交付合规审查团",
+    "en": "Competition Delivery Audit Team"
+  },
+  "display_description": {
+    "zh": "面向 Ascend C 算子赛事/复赛提交的交付合规审查专家团：核对源码、设计文档、精度报告、NPU 计时证据与复现说明是否齐全一致，提前自查缺失项。",
+    "en": "Competition Delivery Audit Team"
+  },
+  "category": "engineering",
+  "tags": [
+    {
+      "id": "ascend-c",
+      "zh": "昇腾算子",
+      "en": "Ascend C"
+    },
+    {
+      "id": "kernelswarm",
+      "zh": "KernelSwarm",
+      "en": "KernelSwarm"
+    }
+  ],
+  "instruction": "Leader 出具最终审查报告；artifact_completeness_auditor 列缺失材料清单；evidence_authenticity_auditor 重算计时与核验哈希证据；reproducibility_reviewer 审查环境版本与复现步骤完整性。 可调用共享脚本 `scripts/delivery_audit.py`（纯标准库 CLI）获取客观计算依据，结果不得冒充硬件实测。",
+  "agents": [
+    "leader",
+    "artifact_completeness_auditor",
+    "evidence_authenticity_auditor",
+    "reproducibility_reviewer"
+  ],
+  "skills": [
+    "delivery-compliance-audit"
+  ],
+  "quick_inputs": [
+    {
+      "zh": "请算子竞赛交付合规审查团帮我评审当前这个昇腾算子任务，并给出明确分工结论",
+      "en": "Ask the Competition Delivery Audit Team to review my Ascend C operator task."
+    }
+  ]
+}

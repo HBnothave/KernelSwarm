@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "多核切分规划师",
+  "description": "设计 block 划分、核间负载均衡与循环调度方案",
+  "persona": {
+    "dir": "."
+  }
+}

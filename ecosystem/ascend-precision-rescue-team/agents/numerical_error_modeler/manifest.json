@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "数值误差建模师",
+  "description": "分析 FP16/BF16 舍入、累加顺序、溢出与特殊函数近似带来的理论误差",
+  "persona": {
+    "dir": "."
+  }
+}

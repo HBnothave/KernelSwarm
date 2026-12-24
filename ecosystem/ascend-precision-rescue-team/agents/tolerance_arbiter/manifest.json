@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "容差独立仲裁员",
+  "description": "独立审核容差调整申请是否有理论依据，防止用放宽容差掩盖代码缺陷",
+  "persona": {
+    "dir": "."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "算子立项负责人",
+  "description": "统筹算子目标、约束边界与验收口径，汇总三方意见形成可执行的 Charter 决议",
+  "persona": {
+    "dir": "."
+  }
+}

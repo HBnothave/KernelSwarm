@@ -1,0 +1,70 @@
+{
+  "version": "1.0.0",
+  "package_type": "plugin",
+  "id": "ascend-c-source-lint-tools",
+  "name": "Ascend C 源码工程规范检查工具",
+  "description": "两个针对 Ascend C 源码文本的静态规则检查工具：队列 EnQue/DeQue 与同步原语核查、非对齐搬运与半精度等精度风险规则扫描。",
+  "display_name": {
+    "zh": "Ascend C 源码工程规范检查工具",
+    "en": "Ascend C Source Lint Tools"
+  },
+  "display_description": {
+    "zh": "两个针对 Ascend C 源码文本的静态规则检查工具：队列 EnQue/DeQue 与同步原语核查、非对齐搬运与半精度等精度风险规则扫描。",
+    "en": "Ascend C Source Lint Tools"
+  },
+  "category": "Engineering",
+  "source": "local",
+  "avatar": "avatars/avatar.png",
+  "default_init_input": {
+    "zh": "调用Ascend C 源码工程规范检查工具帮我分析一个 Ascend C 算子开发问题",
+    "en": "Use the toolkit to analyze an Ascend C operator question"
+  },
+  "tags": [
+    {
+      "en": "Ascend C",
+      "zh": "昇腾算子"
+    },
+    {
+      "en": "KernelSwarm",
+      "zh": "KernelSwarm"
+    }
+  ],
+  "quick_inputs": [
+    {
+      "zh": "请使用队列与同步原语核查完成一次实际计算并给出输入输出",
+      "en": "Run a sample call of tool ascendc_queue_sync_check"
+    }
+  ],
+  "skills": [
+    {
+      "dir": "./skills/source-lint-guide",
+      "mode": "all"
+    }
+  ],
+  "tools": [
+    {
+      "file": "tools/queue_sync_check.py",
+      "class": "AscendCQueueSyncTool",
+      "display_name": {
+        "zh": "队列与同步原语核查",
+        "en": "ascendc_queue_sync_check"
+      },
+      "display_description": {
+        "zh": "解析源码中每个队列变量的 EnQue/DeQue 出现次数以及 TQue 模板深度、SetFlag/WaitFlag/PipeBarrier 等同步调用位置，给出队列计数失衡与同步复核清单。",
+        "en": "解析源码中每个队列变量的 EnQue/DeQue 出现次数以及 TQue 模板深度、SetFlag/WaitFlag/PipeBarrier 等同步调用位置，给出队列计数失衡与同步复核清单。"
+      }
+    },
+    {
+      "file": "tools/precision_rule_check.py",
+      "class": "AscendCPrecisionRuleTool",
+      "display_name": {
+        "zh": "精度相关规则扫描",
+        "en": "ascendc_precision_rule_check"
+      },
+      "display_description": {
+        "zh": "扫描源码中的非对齐 DataCopy、半精度转换、循环标量 SetValue、缺失 kernel_operator.h 等影响数值精度的工程模式，按严重度汇总并给出补测试建议。",
+        "en": "扫描源码中的非对齐 DataCopy、半精度转换、循环标量 SetValue、缺失 kernel_operator.h 等影响数值精度的工程模式，按严重度汇总并给出补测试建议。"
+      }
+    }
+  ]
+}

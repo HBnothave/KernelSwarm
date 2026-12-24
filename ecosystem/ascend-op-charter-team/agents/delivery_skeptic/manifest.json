@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "交付证据怀疑派评审",
+  "description": "专门挑战无法复现、口径模糊、缺乏证据支撑的性能或精度承诺",
+  "persona": {
+    "dir": "."
+  }
+}

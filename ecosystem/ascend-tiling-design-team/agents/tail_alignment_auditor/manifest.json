@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "尾块与对齐审计师",
+  "description": "审查非 32B 对齐形状、末核尾块与 DataCopyPad 边界风险",
+  "persona": {
+    "dir": "."
+  }
+}

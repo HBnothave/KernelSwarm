@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "访存搬运审计师",
+  "description": "审查 GM↔UB 搬运次数、对齐效率、重复读写的冗余搬运",
+  "persona": {
+    "dir": "."
+  }
+}

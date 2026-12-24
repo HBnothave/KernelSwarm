@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "可复现性审查员",
+  "description": "检查第三方能否根据 README、依赖说明和环境版本复跑交付",
+  "persona": {
+    "dir": "."
+  }
+}

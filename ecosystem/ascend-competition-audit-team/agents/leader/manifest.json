@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "交付审查负责人",
+  "description": "汇总完整性、真实性与可复现性三方核查结果，输出阻塞提交项与非阻塞优化项清单",
+  "persona": {
+    "dir": "."
+  }
+}

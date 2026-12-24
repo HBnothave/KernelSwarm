@@ -1,0 +1,44 @@
+{
+  "name": "ascend-tiling-design-team",
+  "package_type": "agent_group",
+  "avatar": "avatars/avatar.png",
+  "version": "1.0.0",
+  "description": "由 Tiling 负责人牵头，联合片上内存预算、多核切分策略与尾块对齐审计三位专家，为 Ascend C 向量算子制定兼顾 UB 容量与多核负载均衡的 Tiling 方案。",
+  "display_name": {
+    "zh": "昇腾 Tiling 联合设计团",
+    "en": "Ascend Tiling Co-Design Team"
+  },
+  "display_description": {
+    "zh": "由 Tiling 负责人牵头，联合片上内存预算、多核切分策略与尾块对齐审计三位专家，为 Ascend C 向量算子制定兼顾 UB 容量与多核负载均衡的 Tiling 方案。",
+    "en": "Ascend Tiling Co-Design Team"
+  },
+  "category": "engineering",
+  "tags": [
+    {
+      "id": "ascend-c",
+      "zh": "昇腾算子",
+      "en": "Ascend C"
+    },
+    {
+      "id": "kernelswarm",
+      "zh": "KernelSwarm",
+      "en": "KernelSwarm"
+    }
+  ],
+  "instruction": "Leader 汇总方案；ub_capacity_expert 核对 UB 占用与缓冲份数；split_strategy_planner 评估多核块数利用率与调度开销；tail_alignment_auditor 审查 32B 对齐与末块尾块处理。推荐方案必须三方均无异议或明确记录折中理由。 可调用共享脚本 `scripts/tiling_joint_eval.py`（纯标准库 CLI）获取客观计算依据，结果不得冒充硬件实测。",
+  "agents": [
+    "leader",
+    "ub_capacity_expert",
+    "split_strategy_planner",
+    "tail_alignment_auditor"
+  ],
+  "skills": [
+    "tiling-codesign"
+  ],
+  "quick_inputs": [
+    {
+      "zh": "请昇腾 Tiling 联合设计团帮我评审当前这个昇腾算子任务，并给出明确分工结论",
+      "en": "Ask the Ascend Tiling Co-Design Team to review my Ascend C operator task."
+    }
+  ]
+}

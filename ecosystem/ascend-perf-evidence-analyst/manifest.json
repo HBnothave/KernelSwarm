@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "package_type": "agent_template",
+  "name": "ascend-perf-evidence-analyst",
+  "display_name": {
+    "zh": "算子性能证据分析专家",
+    "en": "Operator Performance Evidence Analyst"
+  },
+  "description": "分析算子计时样本的中位数、波动率 CV、离群点与单调漂移趋势，拦截样本量不足、scope 不明或未过精度门禁的基准测试声明的专家模板。",
+  "display_description": {
+    "zh": "分析算子计时样本的中位数、波动率 CV、离群点与单调漂移趋势，拦截样本量不足、scope 不明或未过精度门禁的基准测试声明的专家模板。",
+    "en": "Operator Performance Evidence Analyst"
+  },
+  "persona": {
+    "dir": "persona"
+  },
+  "avatar": "avatars/avatar.png",
+  "category": "engineering",
+  "tags": [
+    {
+      "id": "ascend-c",
+      "zh": "昇腾算子",
+      "en": "Ascend C"
+    },
+    {
+      "id": "kernelswarm",
+      "zh": "KernelSwarm",
+      "en": "KernelSwarm"
+    }
+  ],
+  "quick_inputs": [
+    {
+      "zh": "请作为算子性能证据分析专家帮我分析这个场景，并运行附带脚本给出量化依据",
+      "en": "Use Operator Performance Evidence Analyst to analyze a problem with script evidence"
+    }
+  ]
+}

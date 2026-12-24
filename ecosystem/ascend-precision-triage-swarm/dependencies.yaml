@@ -1,0 +1,8 @@
+skills: []
+tools:
+  - name: readFile
+    required: true
+    purpose: 读取用户提供的源码、参数或 JSON 证据材料
+  - name: writeFile
+    required: true
+    purpose: 写出各角色 JSON 评审报告与最终门禁结论文件

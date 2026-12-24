@@ -1,0 +1,29 @@
+---
+name: ascend-precision-mcp-guide
+description: 数值精度误差与边界用例 MCP（ascend-precision-mcp）MCP 连接器使用说明，覆盖全部 4 个工具的用途、参数与边界。
+---
+
+# 数值精度误差与边界用例 MCP 使用指南
+
+标准 stdio MCP 连接器，提供数组混合容差核验、容差初值建议、典型非对齐/素数边界形状生成与门禁放行阈值复核四个工具。纯标准库实现，无需 numpy 或网络。
+
+## 可用 MCP 工具
+
+- **array_error_stats**：Mixed-tolerance error stats between reference and actual arrays.
+- **suggest_tolerance**：Suggest initial tolerance from observed relative errors.
+- **generate_boundary_shapes**：Generate boundary element counts covering alignment tails and powers of two.
+- **check_pass_criteria**：Check pass criteria from violation ratio and max abs error.
+
+## 使用示例
+
+典型对话示例：
+- 帮我核验这组 reference 和 actual 数组是否过精度门禁
+- 生成一批非 32 字节对齐的边界测试元素数
+
+也可直接通过 stdio JSON-RPC 调用 `tools/call`；安装后在支持 MCP 的客户端加载 `mcp.json` 即可（`mcp.json` 已内嵌完整服务端脚本，开箱即用，无需手动 pip install 或配置 API Key）。
+
+## 依赖与安全边界
+
+- 纯 Python 3.9+ 标准库；服务端使用 `-I -u -c` 隔离模式启动。
+- 不访问网络、不执行子进程、不修改用户文件；对数组长度、元素范围与非法输入做显式校验并返回 `isError: true`。
+- 静态计算与统计核验不替代真实 CANN 编译与 NPU 硬件测试。

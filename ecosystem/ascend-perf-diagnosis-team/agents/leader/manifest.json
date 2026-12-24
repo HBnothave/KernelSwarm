@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "性能诊断主持人",
+  "description": "收敛三方假设并排序最可能的瓶颈根因，给出按优先级排列的验证实验清单",
+  "persona": {
+    "dir": "."
+  }
+}

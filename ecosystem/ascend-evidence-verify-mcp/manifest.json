@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "package_type": "mcp",
+  "id": "ascend-evidence-verify-mcp",
+  "name": "算子交付证据 JSON 校验 MCP",
+  "description": "标准 stdio MCP 连接器，提供文本 SHA-256 摘要计算、精度报告必填字段与数值有限性校验、基准报告样本重算交叉核对、SHA256 清单格式与重复路径检查四个工具，帮助评审方独立核验 JSON 证据。",
+  "display_name": {
+    "zh": "算子交付证据 JSON 校验 MCP",
+    "en": "Operator Evidence JSON Verify MCP"
+  },
+  "display_description": {
+    "zh": "标准 stdio MCP 连接器，提供文本 SHA-256 摘要计算、精度报告必填字段与数值有限性校验、基准报告样本重算交叉核对、SHA256 清单格式与重复路径检查四个工具，帮助评审方独立核验 JSON 证据。",
+    "en": "标准 stdio MCP 连接器，提供文本 SHA-256 摘要计算、精度报告必填字段与数值有限性校验、基准报告样本重算交叉核对、SHA256 清单格式与重复路径检查四个工具，帮助评审方独立核验 JSON 证据。"
+  },
+  "source": "local",
+  "integration": {
+    "type": "stdio-mcp",
+    "file": "mcp.json"
+  },
+  "icon": "icon.png",
+  "category": "开发编程",
+  "skills": [
+    {
+      "dir": "skills",
+      "mode": "all"
+    }
+  ],
+  "examples": {
+    "zh": [
+      "核对这份精度报告 JSON 有没有缺必填字段",
+      "重算这份基准报告里的 samples_ms 看中位数是否造假",
+      "校验这组 sha256 清单格式和重复路径"
+    ],
+    "en": [
+      "Compute SHA-256 hex digest of UTF-8 text.",
+      "Check required fields and finite numbers in precision JSON.",
+      "Recompute timing stats from samples_ms and cross-check reported median_ms."
+    ]
+  }
+}

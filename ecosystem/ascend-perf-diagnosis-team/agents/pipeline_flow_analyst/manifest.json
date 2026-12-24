@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "流水并行分析师",
+  "description": "分析 MTE2/Vector/MTE3 流水重叠、队列深度与同步等待开销",
+  "persona": {
+    "dir": "."
+  }
+}

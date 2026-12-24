@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "Tiling 方案负责人",
+  "description": "综合 UB 预算、多核切分与尾块对齐结论，输出候选 Tiling 决策矩阵与推荐参数",
+  "persona": {
+    "dir": "."
+  }
+}

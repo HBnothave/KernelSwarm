@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "证据真实性审计员",
+  "description": "交叉核对报告中的中位数与原始样本、SHA256 与精度标志是否自洽",
+  "persona": {
+    "dir": "."
+  }
+}

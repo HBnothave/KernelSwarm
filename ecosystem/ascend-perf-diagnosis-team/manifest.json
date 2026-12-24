@@ -1,0 +1,44 @@
+{
+  "name": "ascend-perf-diagnosis-team",
+  "package_type": "agent_group",
+  "avatar": "avatars/avatar.png",
+  "version": "1.0.0",
+  "description": "当算子跑通了但不够快时，由性能诊断主持人组织流水同步分析、访存搬运审计与测量方法复核，避免凭直觉乱调 Tiling 或拿 CPU/NPU 混测时间吹牛。",
+  "display_name": {
+    "zh": "算子性能瓶颈联合诊断团",
+    "en": "Performance Bottleneck Diagnosis Team"
+  },
+  "display_description": {
+    "zh": "当算子跑通了但不够快时，由性能诊断主持人组织流水同步分析、访存搬运审计与测量方法复核，避免凭直觉乱调 Tiling 或拿 CPU/NPU 混测时间吹牛。",
+    "en": "Performance Bottleneck Diagnosis Team"
+  },
+  "category": "engineering",
+  "tags": [
+    {
+      "id": "ascend-c",
+      "zh": "昇腾算子",
+      "en": "Ascend C"
+    },
+    {
+      "id": "kernelswarm",
+      "zh": "KernelSwarm",
+      "en": "KernelSwarm"
+    }
+  ],
+  "instruction": "Leader 主持假设收敛；pipeline_flow_analyst 分析流水与同步阻塞；memory_movement_auditor 分析访存与搬运冗余；measurement_auditor 先把关计时数据是否可信。所有优化建议必须附带可证伪的实验步骤。 可调用共享脚本 `scripts/perf_evidence_eval.py`（纯标准库 CLI）获取客观计算依据，结果不得冒充硬件实测。",
+  "agents": [
+    "leader",
+    "pipeline_flow_analyst",
+    "memory_movement_auditor",
+    "measurement_auditor"
+  ],
+  "skills": [
+    "perf-bottleneck-triage"
+  ],
+  "quick_inputs": [
+    {
+      "zh": "请算子性能瓶颈联合诊断团帮我评审当前这个昇腾算子任务，并给出明确分工结论",
+      "en": "Ask the Performance Bottleneck Diagnosis Team to review my Ascend C operator task."
+    }
+  ]
+}

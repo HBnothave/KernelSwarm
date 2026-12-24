@@ -1,0 +1,70 @@
+{
+  "version": "1.0.0",
+  "package_type": "plugin",
+  "id": "ascend-numeric-stats-tools",
+  "name": "数值误差统计与容差建议工具",
+  "description": "两个纯标准库数值分析 openJiuwen 工具：对参考数组与实测数组做混合容差精确核验与误差分布统计；根据误差分布给出带安全系数的容差初值建议。",
+  "display_name": {
+    "zh": "数值误差统计与容差建议工具",
+    "en": "Numeric Error Stats & Tolerance Tools"
+  },
+  "display_description": {
+    "zh": "两个纯标准库数值分析 openJiuwen 工具：对参考数组与实测数组做混合容差精确核验与误差分布统计；根据误差分布给出带安全系数的容差初值建议。",
+    "en": "Numeric Error Stats & Tolerance Tools"
+  },
+  "category": "Engineering",
+  "source": "local",
+  "avatar": "avatars/avatar.png",
+  "default_init_input": {
+    "zh": "调用数值误差统计与容差建议工具帮我分析一个 Ascend C 算子开发问题",
+    "en": "Use the toolkit to analyze an Ascend C operator question"
+  },
+  "tags": [
+    {
+      "en": "Ascend C",
+      "zh": "昇腾算子"
+    },
+    {
+      "en": "KernelSwarm",
+      "zh": "KernelSwarm"
+    }
+  ],
+  "quick_inputs": [
+    {
+      "zh": "请使用数组误差精确核验完成一次实际计算并给出输入输出",
+      "en": "Run a sample call of tool array_error_stats_tool"
+    }
+  ],
+  "skills": [
+    {
+      "dir": "./skills/numeric-tolerance-guide",
+      "mode": "all"
+    }
+  ],
+  "tools": [
+    {
+      "file": "tools/array_error_stats.py",
+      "class": "ArrayErrorStatsTool",
+      "display_name": {
+        "zh": "数组误差精确核验",
+        "en": "array_error_stats_tool"
+      },
+      "display_description": {
+        "zh": "输入等长 reference 与 actual 数值数组及 atol/rtol，返回 pass 布尔值、max_abs/RMSE/P95/max_rel 误差、违例数量与前 20 个违例下标，支持审核外部 NPU 输出数值。",
+        "en": "输入等长 reference 与 actual 数值数组及 atol/rtol，返回 pass 布尔值、max_abs/RMSE/P95/max_rel 误差、违例数量与前 20 个违例下标，支持审核外部 NPU 输出数值。"
+      }
+    },
+    {
+      "file": "tools/tolerance_recommend.py",
+      "class": "ToleranceRecommendTool",
+      "display_name": {
+        "zh": "容差初值建议器",
+        "en": "tolerance_recommend_tool"
+      },
+      "display_description": {
+        "zh": "根据一组已观测相对误差幅度分布（P50/P95/P99）与数据类型（fp32/fp16/bf16）给出带安全系数的初始 rtol/atol 参考值，并提醒不得直接用于发布放行。",
+        "en": "根据一组已观测相对误差幅度分布（P50/P95/P99）与数据类型（fp32/fp16/bf16）给出带安全系数的初始 rtol/atol 参考值，并提醒不得直接用于发布放行。"
+      }
+    }
+  ]
+}

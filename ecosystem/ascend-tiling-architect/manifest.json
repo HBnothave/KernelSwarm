@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "package_type": "agent_template",
+  "name": "ascend-tiling-architect",
+  "display_name": {
+    "zh": "昇腾 Tiling 规划架构师",
+    "en": "Ascend Tiling Architect"
+  },
+  "description": "面向 Ascend C 向量算子 Tiling 规划的专家模板：综合 UB 容量预算、32B 对齐、多核块数分配与尾块占比评估候选 tile，给出可复算的工程排序建议。",
+  "display_description": {
+    "zh": "面向 Ascend C 向量算子 Tiling 规划的专家模板：综合 UB 容量预算、32B 对齐、多核块数分配与尾块占比评估候选 tile，给出可复算的工程排序建议。",
+    "en": "Ascend Tiling Architect"
+  },
+  "persona": {
+    "dir": "persona"
+  },
+  "avatar": "avatars/avatar.png",
+  "category": "engineering",
+  "tags": [
+    {
+      "id": "ascend-c",
+      "zh": "昇腾算子",
+      "en": "Ascend C"
+    },
+    {
+      "id": "kernelswarm",
+      "zh": "KernelSwarm",
+      "en": "KernelSwarm"
+    }
+  ],
+  "quick_inputs": [
+    {
+      "zh": "请作为昇腾 Tiling 规划架构师帮我分析这个场景，并运行附带脚本给出量化依据",
+      "en": "Use Ascend Tiling Architect to analyze a problem with script evidence"
+    }
+  ]
+}

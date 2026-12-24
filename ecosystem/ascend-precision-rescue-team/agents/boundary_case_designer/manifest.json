@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "边界用例设计师",
+  "description": "构造非对齐、极小/极大数值、特殊符号与退化形状的最小复现用例",
+  "persona": {
+    "dir": "."
+  }
+}

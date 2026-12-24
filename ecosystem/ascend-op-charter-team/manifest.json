@@ -1,0 +1,44 @@
+{
+  "name": "ascend-op-charter-team",
+  "package_type": "agent_group",
+  "avatar": "avatars/avatar.png",
+  "version": "1.0.0",
+  "description": "在写一行 Ascend C 代码之前，由立项负责人统筹需求拆解、精度契约与交付怀疑派评审，把模糊的‘做一个高性能算子’变成边界清晰、可验收的算子规格书。",
+  "display_name": {
+    "zh": "算子立项与需求契约评审团",
+    "en": "Operator Charter Review Team"
+  },
+  "display_description": {
+    "zh": "在写一行 Ascend C 代码之前，由立项负责人统筹需求拆解、精度契约与交付怀疑派评审，把模糊的‘做一个高性能算子’变成边界清晰、可验收的算子规格书。",
+    "en": "Operator Charter Review Team"
+  },
+  "category": "engineering",
+  "tags": [
+    {
+      "id": "ascend-c",
+      "zh": "昇腾算子",
+      "en": "Ascend C"
+    },
+    {
+      "id": "kernelswarm",
+      "zh": "KernelSwarm",
+      "en": "KernelSwarm"
+    }
+  ],
+  "instruction": "Leader 先明确算子目标、约束与验收标准；requirement_analyst 梳理形状/元数/广播/dtype；precision_contractor 制定容差与特殊值策略；delivery_skeptic 复核计时 scope 与证据可复现性。未填齐必填契约项前不进入编码。 可调用共享脚本 `scripts/charter_check.py`（纯标准库 CLI）获取客观计算依据，结果不得冒充硬件实测。",
+  "agents": [
+    "leader",
+    "requirement_analyst",
+    "precision_contractor",
+    "delivery_skeptic"
+  ],
+  "skills": [
+    "op-charter-review"
+  ],
+  "quick_inputs": [
+    {
+      "zh": "请算子立项与需求契约评审团帮我评审当前这个昇腾算子任务，并给出明确分工结论",
+      "en": "Ask the Operator Charter Review Team to review my Ascend C operator task."
+    }
+  ]
+}

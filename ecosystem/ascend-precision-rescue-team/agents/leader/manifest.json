@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "精度攻关负责人",
+  "description": "协调误差定位实验，裁定是修改代码实现还是申请有依据的容差调整",
+  "persona": {
+    "dir": "."
+  }
+}

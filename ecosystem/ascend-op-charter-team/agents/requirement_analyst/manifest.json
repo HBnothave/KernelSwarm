@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "需求拆解分析师",
+  "description": "把算子名称、形状域、广播语义、数据类型与目标芯片拆解成显式需求条目",
+  "persona": {
+    "dir": "."
+  }
+}

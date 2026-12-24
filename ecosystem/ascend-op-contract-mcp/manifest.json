@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "package_type": "mcp",
+  "id": "ascend-op-contract-mcp",
+  "name": "常见向量算子接口契约查询 MCP",
+  "description": "标准 stdio MCP 连接器，内置 Add/Sub/Mul/Div/ReLU/GELU/Sigmoid/Tanh/Abs/Sqrt 十种常见向量算子的参考接口契约（元数、dtype、广播语义与数值边界注意事项），支持列表查询、单算子查询、需求一致性核对与两算子对比。",
+  "display_name": {
+    "zh": "常见向量算子接口契约查询 MCP",
+    "en": "Elementwise Operator Contract MCP"
+  },
+  "display_description": {
+    "zh": "标准 stdio MCP 连接器，内置 Add/Sub/Mul/Div/ReLU/GELU/Sigmoid/Tanh/Abs/Sqrt 十种常见向量算子的参考接口契约（元数、dtype、广播语义与数值边界注意事项），支持列表查询、单算子查询、需求一致性核对与两算子对比。",
+    "en": "标准 stdio MCP 连接器，内置 Add/Sub/Mul/Div/ReLU/GELU/Sigmoid/Tanh/Abs/Sqrt 十种常见向量算子的参考接口契约（元数、dtype、广播语义与数值边界注意事项），支持列表查询、单算子查询、需求一致性核对与两算子对比。"
+  },
+  "source": "local",
+  "integration": {
+    "type": "stdio-mcp",
+    "file": "mcp.json"
+  },
+  "icon": "icon.png",
+  "category": "开发编程",
+  "skills": [
+    {
+      "dir": "skills",
+      "mode": "all"
+    }
+  ],
+  "examples": {
+    "zh": [
+      "GELU 和 ReLU 的参考接口契约有什么区别？",
+      "核对 sqrt 用 fp32 不带广播是否符合参考契约",
+      "列出内置的所有常见向量算子契约"
+    ],
+    "en": [
+      "List summaries of all built-in operator contracts.",
+      "Get full contract for one operator key.",
+      "Check dtype/broadcast requirements against contract."
+    ]
+  }
+}

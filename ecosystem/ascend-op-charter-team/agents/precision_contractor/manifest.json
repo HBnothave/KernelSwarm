@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "精度契约制定师",
+  "description": "为算子定义参考基准、混合容差 atol/rtol 与特殊值（NaN/Inf/除零）处理策略",
+  "persona": {
+    "dir": "."
+  }
+}

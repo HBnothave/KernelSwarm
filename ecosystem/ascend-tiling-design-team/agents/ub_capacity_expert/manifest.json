@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "片上内存预算专家",
+  "description": "精确核算多缓冲 UB 占用、32B 对齐字节数与驻留张量份数",
+  "persona": {
+    "dir": "."
+  }
+}

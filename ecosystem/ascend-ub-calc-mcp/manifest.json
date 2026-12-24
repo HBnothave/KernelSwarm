@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "package_type": "mcp",
+  "id": "ascend-ub-calc-mcp",
+  "name": "昇腾 UB 与对齐参数计算 MCP",
+  "description": "标准 stdio MCP 连接器，提供 UB 多缓冲容量预算、字节对齐计算、DataCopyPad 尾块参数推算与多核切分块数均衡计算四个工具。纯 Python 标准库实现，无需 API Key，不访问网络。",
+  "display_name": {
+    "zh": "昇腾 UB 与对齐参数计算 MCP",
+    "en": "Ascend UB & Alignment MCP"
+  },
+  "display_description": {
+    "zh": "标准 stdio MCP 连接器，提供 UB 多缓冲容量预算、字节对齐计算、DataCopyPad 尾块参数推算与多核切分块数均衡计算四个工具。纯 Python 标准库实现，无需 API Key，不访问网络。",
+    "en": "标准 stdio MCP 连接器，提供 UB 多缓冲容量预算、字节对齐计算、DataCopyPad 尾块参数推算与多核切分块数均衡计算四个工具。纯 Python 标准库实现，无需 API Key，不访问网络。"
+  },
+  "source": "local",
+  "integration": {
+    "type": "stdio-mcp",
+    "file": "mcp.json"
+  },
+  "icon": "icon.png",
+  "category": "开发编程",
+  "skills": [
+    {
+      "dir": "skills",
+      "mode": "all"
+    }
+  ],
+  "examples": {
+    "zh": [
+      "计算 4096 元素 fp32、3 张量、双缓冲在 192KB UB 下的占用",
+      "把 1000 按 32 对齐并给出补齐量",
+      "总元素 1048573、tile 2048、20 核如何分配块数？"
+    ],
+    "en": [
+      "Compute aligned UB occupancy for elementwise tensor buffers.",
+      "Align integer element/byte count to specified alignment.",
+      "Compute DataCopyPad alignment and padding parameters."
+    ]
+  }
+}

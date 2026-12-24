@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "交付物完整性审计员",
+  "description": "对照赛事材料要求逐项核对目录与文件是否缺失",
+  "persona": {
+    "dir": "."
+  }
+}

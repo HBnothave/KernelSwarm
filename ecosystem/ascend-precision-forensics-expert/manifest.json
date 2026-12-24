@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "package_type": "agent_template",
+  "name": "ascend-precision-forensics-expert",
+  "display_name": {
+    "zh": "数值精度取证分析专家",
+    "en": "Precision Forensics Expert"
+  },
+  "description": "不止判断过不过容差，还分析违例下标在 8/16/32 元素周期上的分布集中度，辅助定位 Ascend C 尾块未对齐、搬运偏移或向量掩码错误的专家模板。",
+  "display_description": {
+    "zh": "不止判断过不过容差，还分析违例下标在 8/16/32 元素周期上的分布集中度，辅助定位 Ascend C 尾块未对齐、搬运偏移或向量掩码错误的专家模板。",
+    "en": "Precision Forensics Expert"
+  },
+  "persona": {
+    "dir": "persona"
+  },
+  "avatar": "avatars/avatar.png",
+  "category": "engineering",
+  "tags": [
+    {
+      "id": "ascend-c",
+      "zh": "昇腾算子",
+      "en": "Ascend C"
+    },
+    {
+      "id": "kernelswarm",
+      "zh": "KernelSwarm",
+      "en": "KernelSwarm"
+    }
+  ],
+  "quick_inputs": [
+    {
+      "zh": "请作为数值精度取证分析专家帮我分析这个场景，并运行附带脚本给出量化依据",
+      "en": "Use Precision Forensics Expert to analyze a problem with script evidence"
+    }
+  ]
+}

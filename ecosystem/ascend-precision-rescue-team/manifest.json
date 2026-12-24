@@ -1,0 +1,44 @@
+{
+  "name": "ascend-precision-rescue-team",
+  "package_type": "agent_group",
+  "avatar": "avatars/avatar.png",
+  "version": "1.0.0",
+  "description": "精度比对失败时不要只会调大容差。由精度负责人带领误差建模、边界用例设计与容差独立仲裁三位专家，定位到底是实现 bug 还是合理的数值误差累积。",
+  "display_name": {
+    "zh": "精度异常联合攻坚团",
+    "en": "Precision Rescue Team"
+  },
+  "display_description": {
+    "zh": "精度比对失败时不要只会调大容差。由精度负责人带领误差建模、边界用例设计与容差独立仲裁三位专家，定位到底是实现 bug 还是合理的数值误差累积。",
+    "en": "Precision Rescue Team"
+  },
+  "category": "engineering",
+  "tags": [
+    {
+      "id": "ascend-c",
+      "zh": "昇腾算子",
+      "en": "Ascend C"
+    },
+    {
+      "id": "kernelswarm",
+      "zh": "KernelSwarm",
+      "en": "KernelSwarm"
+    }
+  ],
+  "instruction": "Leader 汇总攻坚路线；numerical_error_modeler 估算机器精度与理论误差量级；boundary_case_designer 构造最小复现；tolerance_arbiter 独立否决无依据的放宽容差行为。 可调用共享脚本 `scripts/precision_rescue_eval.py`（纯标准库 CLI）获取客观计算依据，结果不得冒充硬件实测。",
+  "agents": [
+    "leader",
+    "numerical_error_modeler",
+    "boundary_case_designer",
+    "tolerance_arbiter"
+  ],
+  "skills": [
+    "precision-forensics-rescue"
+  ],
+  "quick_inputs": [
+    {
+      "zh": "请精度异常联合攻坚团帮我评审当前这个昇腾算子任务，并给出明确分工结论",
+      "en": "Ask the Precision Rescue Team to review my Ascend C operator task."
+    }
+  ]
+}

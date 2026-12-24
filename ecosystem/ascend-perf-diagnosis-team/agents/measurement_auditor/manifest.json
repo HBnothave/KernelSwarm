@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "测量方法审计师",
+  "description": "审计计时口径（NPU event/CPU wall time）、预热次数、样本量与方差",
+  "persona": {
+    "dir": "."
+  }
+}

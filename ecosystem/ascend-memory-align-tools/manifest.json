@@ -1,0 +1,70 @@
+{
+  "version": "1.0.0",
+  "package_type": "plugin",
+  "id": "ascend-memory-align-tools",
+  "name": "昇腾片上内存与对齐计算工具",
+  "description": "两个专注片上内存规划的 openJiuwen 工具：多缓冲 UB 容量预算计算与 DataCopyPad 32B 对齐/尾块参数推算，来自 KernelSwarm Tiling 规划环节。",
+  "display_name": {
+    "zh": "昇腾片上内存与对齐计算工具",
+    "en": "Ascend On-chip Memory & Alignment Tools"
+  },
+  "display_description": {
+    "zh": "两个专注片上内存规划的 openJiuwen 工具：多缓冲 UB 容量预算计算与 DataCopyPad 32B 对齐/尾块参数推算，来自 KernelSwarm Tiling 规划环节。",
+    "en": "Ascend On-chip Memory & Alignment Tools"
+  },
+  "category": "Engineering",
+  "source": "local",
+  "avatar": "avatars/avatar.png",
+  "default_init_input": {
+    "zh": "调用昇腾片上内存与对齐计算工具帮我分析一个 Ascend C 算子开发问题",
+    "en": "Use the toolkit to analyze an Ascend C operator question"
+  },
+  "tags": [
+    {
+      "en": "Ascend C",
+      "zh": "昇腾算子"
+    },
+    {
+      "en": "KernelSwarm",
+      "zh": "KernelSwarm"
+    }
+  ],
+  "quick_inputs": [
+    {
+      "zh": "请使用UB 容量预算计算完成一次实际计算并给出输入输出",
+      "en": "Run a sample call of tool ub_budget_calc"
+    }
+  ],
+  "skills": [
+    {
+      "dir": "./skills/memory-align-guide",
+      "mode": "all"
+    }
+  ],
+  "tools": [
+    {
+      "file": "tools/ub_budget_tool.py",
+      "class": "UbBudgetTool",
+      "display_name": {
+        "zh": "UB 容量预算计算",
+        "en": "ub_budget_calc"
+      },
+      "display_description": {
+        "zh": "输入 tile 元素数、数据类型字节数、驻留张量缓冲份数、UB 可用 KB 与缓冲倍数，计算 32B 对齐后总占用、占用率、余量与 UB 容量上限内最大 tile。仅做静态容量算术。",
+        "en": "输入 tile 元素数、数据类型字节数、驻留张量缓冲份数、UB 可用 KB 与缓冲倍数，计算 32B 对齐后总占用、占用率、余量与 UB 容量上限内最大 tile。仅做静态容量算术。"
+      }
+    },
+    {
+      "file": "tools/data_copy_align.py",
+      "class": "DataCopyAlignTool",
+      "display_name": {
+        "zh": "DataCopyPad 对齐参数推算",
+        "en": "data_copy_align_calc"
+      },
+      "display_description": {
+        "zh": "根据搬运元素数、dtype 字节数和 32B 对齐要求计算对齐元素数、补齐元素数、DataCopyPad burst/block 参数提示与对齐风险说明。",
+        "en": "根据搬运元素数、dtype 字节数和 32B 对齐要求计算对齐元素数、补齐元素数、DataCopyPad burst/block 参数提示与对齐风险说明。"
+      }
+    }
+  ]
+}

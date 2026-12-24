@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "package_type": "mcp",
+  "id": "ascend-c-lint-mcp",
+  "name": "Ascend C 源码静态规则扫描 MCP",
+  "description": "标准 stdio MCP 连接器，提供 Ascend C 源码规则体检、队列 EnQue/DeQue 配对计数、规则目录查询与非整除尾块风险预估四个工具。纯本地文本分析，不编译不执行任何代码。",
+  "display_name": {
+    "zh": "Ascend C 源码静态规则扫描 MCP",
+    "en": "Ascend C Source Lint MCP"
+  },
+  "display_description": {
+    "zh": "标准 stdio MCP 连接器，提供 Ascend C 源码规则体检、队列 EnQue/DeQue 配对计数、规则目录查询与非整除尾块风险预估四个工具。纯本地文本分析，不编译不执行任何代码。",
+    "en": "标准 stdio MCP 连接器，提供 Ascend C 源码规则体检、队列 EnQue/DeQue 配对计数、规则目录查询与非整除尾块风险预估四个工具。纯本地文本分析，不编译不执行任何代码。"
+  },
+  "source": "local",
+  "integration": {
+    "type": "stdio-mcp",
+    "file": "mcp.json"
+  },
+  "icon": "icon.png",
+  "category": "开发编程",
+  "skills": [
+    {
+      "dir": "skills",
+      "mode": "all"
+    }
+  ],
+  "examples": {
+    "zh": [
+      "扫描这段 Ascend C 代码里有没有未对齐 DataCopy",
+      "检查队列 inQueue 的 EnQue 和 DeQue 次数是否一致",
+      "内置了哪些 Ascend C 静态检查规则？"
+    ],
+    "en": [
+      "Run heuristic lint rules on Ascend C source text.",
+      "Count EnQue/DeQue per queue variable in source text.",
+      "List supported lint rule ids, severities and titles."
+    ]
+  }
+}

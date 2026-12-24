@@ -1,0 +1,70 @@
+{
+  "version": "1.0.0",
+  "package_type": "plugin",
+  "id": "ascend-cmake-project-tools",
+  "name": "Ascend C 工程配置与 Tiling 结构生成工具",
+  "description": "两个面向 Ascend C 工程骨架的工具：静态核对 CMakeLists 构建配置要点（不执行编译）；按字段列表生成 host 侧 TilingData 结构体与 BEGIN_TILING_DATA_DEF 宏骨架文本。",
+  "display_name": {
+    "zh": "Ascend C 工程配置与 Tiling 结构生成工具",
+    "en": "Ascend C CMake & Tiling Struct Tools"
+  },
+  "display_description": {
+    "zh": "两个面向 Ascend C 工程骨架的工具：静态核对 CMakeLists 构建配置要点（不执行编译）；按字段列表生成 host 侧 TilingData 结构体与 BEGIN_TILING_DATA_DEF 宏骨架文本。",
+    "en": "Ascend C CMake & Tiling Struct Tools"
+  },
+  "category": "Engineering",
+  "source": "local",
+  "avatar": "avatars/avatar.png",
+  "default_init_input": {
+    "zh": "调用Ascend C 工程配置与 Tiling 结构生成工具帮我分析一个 Ascend C 算子开发问题",
+    "en": "Use the toolkit to analyze an Ascend C operator question"
+  },
+  "tags": [
+    {
+      "en": "Ascend C",
+      "zh": "昇腾算子"
+    },
+    {
+      "en": "KernelSwarm",
+      "zh": "KernelSwarm"
+    }
+  ],
+  "quick_inputs": [
+    {
+      "zh": "请使用CMakeLists 配置核对完成一次实际计算并给出输入输出",
+      "en": "Run a sample call of tool ascend_cmake_config_check"
+    }
+  ],
+  "skills": [
+    {
+      "dir": "./skills/project-config-guide",
+      "mode": "all"
+    }
+  ],
+  "tools": [
+    {
+      "file": "tools/cmake_config_check.py",
+      "class": "CmakeConfigCheckTool",
+      "display_name": {
+        "zh": "CMakeLists 配置核对",
+        "en": "ascend_cmake_config_check"
+      },
+      "display_description": {
+        "zh": "检查 CMakeLists.txt 文本是否声明最低版本、构建类型、SOC/芯片型号变量与算子库构建目标，指出常见漏配项；纯文本核对，不调用 cmake。",
+        "en": "检查 CMakeLists.txt 文本是否声明最低版本、构建类型、SOC/芯片型号变量与算子库构建目标，指出常见漏配项；纯文本核对，不调用 cmake。"
+      }
+    },
+    {
+      "file": "tools/tiling_struct_gen.py",
+      "class": "TilingStructGenTool",
+      "display_name": {
+        "zh": "TilingData 结构体骨架生成",
+        "en": "host_tiling_struct_gen"
+      },
+      "display_description": {
+        "zh": "根据给定字段名与合法基础类型列表，生成包含 BEGIN_TILING_DATA_DEF/REGISTER_TILING_DATA_CLASS 注释骨架的结构体文本，返回字符串供开发者审阅复制（不写文件、不编译）。",
+        "en": "根据给定字段名与合法基础类型列表，生成包含 BEGIN_TILING_DATA_DEF/REGISTER_TILING_DATA_CLASS 注释骨架的结构体文本，返回字符串供开发者审阅复制（不写文件、不编译）。"
+      }
+    }
+  ]
+}

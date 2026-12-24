@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "package_type": "mcp",
+  "id": "ascend-precision-mcp",
+  "name": "数值精度误差与边界用例 MCP",
+  "description": "标准 stdio MCP 连接器，提供数组混合容差核验、容差初值建议、典型非对齐/素数边界形状生成与门禁放行阈值复核四个工具。纯标准库实现，无需 numpy 或网络。",
+  "display_name": {
+    "zh": "数值精度误差与边界用例 MCP",
+    "en": "Precision Error & Boundary Cases MCP"
+  },
+  "display_description": {
+    "zh": "标准 stdio MCP 连接器，提供数组混合容差核验、容差初值建议、典型非对齐/素数边界形状生成与门禁放行阈值复核四个工具。纯标准库实现，无需 numpy 或网络。",
+    "en": "标准 stdio MCP 连接器，提供数组混合容差核验、容差初值建议、典型非对齐/素数边界形状生成与门禁放行阈值复核四个工具。纯标准库实现，无需 numpy 或网络。"
+  },
+  "source": "local",
+  "integration": {
+    "type": "stdio-mcp",
+    "file": "mcp.json"
+  },
+  "icon": "icon.png",
+  "category": "开发编程",
+  "skills": [
+    {
+      "dir": "skills",
+      "mode": "all"
+    }
+  ],
+  "examples": {
+    "zh": [
+      "帮我核验这组 reference 和 actual 数组是否过精度门禁",
+      "生成一批非 32 字节对齐的边界测试元素数",
+      "根据这组相对误差给个 fp32 初始容差建议"
+    ],
+    "en": [
+      "Mixed-tolerance error stats between reference and actual arrays.",
+      "Suggest initial tolerance from observed relative errors.",
+      "Generate boundary element counts covering alignment tails and powers of two."
+    ]
+  }
+}
